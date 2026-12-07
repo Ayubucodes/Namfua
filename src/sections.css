@@ -179,3 +179,90 @@ h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em
 .quote figcaption strong { font-size: 15px; color: #10201a; }
 .quote figcaption small { color: #6c766f; font-size: 13px; }
 @media (max-width: 640px) { .split-head { flex-direction: column; align-items: flex-start; } }
+
+/* ═════════ Unified elevated buttons (all pill buttons) ═════════ */
+.btn:not(.btn-link) {
+  --arrow: 40px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  align-items: center;
+  gap: 18px;
+  padding: 5px 5px 5px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 14px 26px -8px rgba(6, 30, 22, 0.45),
+    0 3px 6px rgba(6, 30, 22, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.navbar .btn:not(.btn-link),
+.navbar-floating .btn:not(.btn-link) { --arrow: 32px; font-size: 14px; padding: 4px 4px 4px 18px; gap: 14px; }
+
+/* moving shine: a soft band that glides across on hover */
+.btn:not(.btn-link)::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -70%;
+  z-index: -1;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  transition: none;
+}
+.btn:not(.btn-link):hover::before {
+  left: 130%;
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:not(.btn-link):hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 22px 34px -10px rgba(6, 30, 22, 0.5),
+    0 4px 8px rgba(6, 30, 22, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.25);
+}
+.btn:not(.btn-link):active { transform: translateY(0); }
+
+/* arrow disc */
+.btn:not(.btn-link) .btn-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--arrow);
+  height: var(--arrow);
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 30% 28%, #35d98a, #0d7a4a 75%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.3s ease;
+}
+.btn:not(.btn-link) .btn-arrow svg { width: 42%; height: 42%; }
+.btn:not(.btn-link):hover .btn-arrow { transform: translateX(3px) rotate(-45deg); }
+
+/* variants */
+.btn.btn-dark { background: linear-gradient(180deg, #1f4a39 0%, #0a281d 55%, #06241b 100%); color: #fff; }
+.btn.btn-glass { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(222,230,224,.88)); color: #10301f; border-color: rgba(255,255,255,.7); font-weight: 600; font-size: 15px; }
+.btn.btn-glass:hover { background: linear-gradient(180deg, #fff, #eef3ef); }
+.btn.btn-glass::before { background: linear-gradient(100deg, transparent, rgba(18,161,91,.28), transparent); }
+.btn.btn-green { background: linear-gradient(180deg, #25b86e 0%, #12a15b 55%, #0c8449 100%); color: #fff; }
+.btn.btn-green:hover { background: linear-gradient(180deg, #2cc678 0%, #14ab61 55%, #0e8f50 100%); }
+.btn.btn-green .btn-arrow { background: radial-gradient(circle at 30% 28%, #1a7a52, #06392a 80%); }
+.btn.btn-yellow { background: linear-gradient(180deg, #ffd95c 0%, #f7c531 55%, #e0ad14 100%); color: #06392a; border-color: rgba(255,255,255,.4); }
+.btn.btn-yellow:hover { background: linear-gradient(180deg, #ffe07a 0%, #fbcd45 55%, #e8b61c 100%); }
+.btn.btn-yellow .btn-arrow { background: radial-gradient(circle at 30% 28%, #1a7a52, #06392a 80%); }
+.btn.btn-light { background: linear-gradient(180deg, #fff, #e8efe9); color: #06392a; border-color: rgba(255,255,255,.8); }
+.btn.btn-light::before { background: linear-gradient(100deg, transparent, rgba(18,161,91,.28), transparent); }
+.btn.btn-outline { background: linear-gradient(180deg, #fff, #eef3ef); color: #06392a; border: 1.5px solid #0a281d; }
+.btn.btn-outline::before { background: linear-gradient(100deg, transparent, rgba(18,161,91,.28), transparent); }
+.btn.btn-outline:hover { background: linear-gradient(180deg, #fff, #e3ede6); color: #06392a; }
+button.btn { font-family: var(--font); cursor: pointer; }
+.join-news .btn-green { height: auto; }
+@media (prefers-reduced-motion: reduce) { .btn:not(.btn-link)::before { display: none; } }

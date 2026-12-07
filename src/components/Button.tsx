@@ -24,7 +24,7 @@ const Arrow = () => (
 );
 
 export default function Button({ children, href = "#", variant = "dark", type }: Props) {
-  const withArrow = variant === "glass" || variant === "green" || variant === "yellow";
+  const withArrow = variant !== "link";
   const inner = (
     <>
       <span>{children}</span>

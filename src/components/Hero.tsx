@@ -46,8 +46,20 @@ function Icon({ name }: { name: CardIcon }) {
   }
 }
 
+const ORB_CHIPS: { label: string; icon: CardIcon; color: string }[] = [
+  { label: "Women", icon: "users", color: "#12a15b" },
+  { label: "Youth", icon: "book", color: "#e0a800" },
+  { label: "Children", icon: "heart", color: "#ef5b5b" },
+];
+
 export default function Hero() {
   const [index, setIndex] = useState(0);
+  const [focus, setFocus] = useState(0);
+
+  useEffect(() => {
+    const t = window.setInterval(() => setFocus((f) => (f + 1) % ORB_CHIPS.length), 2400);
+    return () => window.clearInterval(t);
+  }, []);
 
   useEffect(() => {
     const t = window.setInterval(
@@ -73,24 +85,35 @@ export default function Hero() {
         <div className="hero-shade" />
       </div>
 
-      {/* Notification cards (right) */}
-      <div className="hero-cards" key={`cards-${slide.id}`}>
-        {slide.cards.map((c, i) => (
-          <div
-            key={c.title}
-            className={`hero-card hero-card-${i + 1}`}
-            style={{ animationDelay: `${0.5 + i * 0.18}s` }}
-          >
-            <span className="hero-card-icon" style={{ background: c.color }}>
-              <Icon name={c.icon} />
+      {/* Impact orb (right): rotating motto ring, pulsing rings, orbiting chips */}
+      <div className="hero-orb" aria-hidden="true">
+        <span className="orb-pulse orb-pulse-1" />
+        <span className="orb-pulse orb-pulse-2" />
+        <span className="orb-pulse orb-pulse-3" />
+        <svg className="orb-ring" viewBox="0 0 300 300">
+          <defs>
+            <path id="orbPath" d="M150,150 m-122,0 a122,122 0 1,1 244,0 a122,122 0 1,1 -244,0" />
+          </defs>
+          <text>
+            <textPath href="#orbPath">DEVELOPMENT IS OUR VOICE ✦ NAMFUA ✦ WOMEN ✦ YOUTH ✦ CHILDREN ✦</textPath>
+          </text>
+        </svg>
+        <div className="orb-core">
+          <img src="/images/logo.png" alt="" />
+        </div>
+        <div className="orb-word" key={focus} style={{ background: ORB_CHIPS[focus].color }}>
+          {ORB_CHIPS[focus].label}
+        </div>
+        <div className="orb-orbit">
+          {ORB_CHIPS.map((c, i) => (
+            <span className="orb-chip-pos" key={c.label} style={{ ["--a" as string]: `${i * 120}deg` }}>
+              <span className={`orb-chip ${i === focus ? "is-active" : ""}`}>
+                <span className="orb-chip-icon" style={{ background: c.color }}><Icon name={c.icon} /></span>
+                {c.label}
+              </span>
             </span>
-            <span className="hero-card-body">
-              <strong>{c.title}</strong>
-              <small>{c.subtitle}</small>
-            </span>
-            <span className="hero-card-time">{c.time}</span>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       {/* Big and small words (left) */}
