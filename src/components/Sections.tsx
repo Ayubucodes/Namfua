@@ -227,7 +227,7 @@ export function Join() {
               is a place for you in Namfua. Development is our voice, and yours makes it louder.
             </p>
             <div className="join-actions">
-              <Button variant="yellow" href="#join">Donate now</Button>
+              <Button variant="yellow" href="#donate">Donate now</Button>
               <Button variant="light" href="#join">Partner with us</Button>
               <Button variant="link" href="#join">Or volunteer with us</Button>
             </div>

@@ -73,14 +73,20 @@ export default function Hero() {
 
   return (
     <section className="hero" id="journey">
-      {/* Background images: crossfade + slow zoom */}
+      {/* Background images: crossfade, full picture uncropped */}
       <div className="hero-bg" aria-hidden="true">
         {slides.map((s, i) => (
           <div
             key={s.id}
             className={`hero-bg-slide ${i === index ? "is-active" : ""}`}
-            style={{ backgroundImage: `url(${s.image}), ${s.fallback}` }}
-          />
+            style={{ background: s.fallback }}
+          >
+            {/* blurred copy fills the sides; the sharp picture is shown whole in front */}
+            <div className="hero-bg-blur" style={{ backgroundImage: `url(${s.image})` }} />
+            <div className="hero-bg-frame">
+              <img className="hero-bg-img" src={s.image} alt="" />
+            </div>
+          </div>
         ))}
         <div className="hero-shade" />
       </div>

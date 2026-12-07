@@ -14,7 +14,7 @@ export default function FloatingNavbar() {
     >
       <Logo />
       <NavLinks />
-      <Button href="#join">Donate Now</Button>
+      <Button href="#donate">Donate Now</Button>
     </header>
   );
 }

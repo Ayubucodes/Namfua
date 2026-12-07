@@ -216,23 +216,35 @@ a {
 .hero-bg-slide {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
   opacity: 0;
-  transform: scale(1.04);
   transition: opacity 1.4s ease-in-out;
 }
 .hero-bg-slide.is-active {
   opacity: 1;
-  animation: kenburns 9s ease-out forwards;
 }
-@keyframes kenburns {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1);
-  }
+.hero-bg-blur {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(34px) brightness(0.85) saturate(1.15);
+}
+/* the whole picture, uncropped, framed on the right; text sits on the blurred left */
+.hero-bg-frame {
+  position: absolute;
+  inset: 5% 3% 5% 38%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.hero-bg-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 30px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 .hero-shade {
   position: absolute;
@@ -320,11 +332,11 @@ h3,
 /* Impact orb */
 .hero-orb {
   position: absolute;
-  top: 50%;
-  right: clamp(40px, 6vw, 120px);
-  width: min(330px, 28vw);
+  --orb-r: min(105px, 9vw);
+  top: 9%;
+  right: calc(3% + 14px);
+  width: min(210px, 18vw);
   aspect-ratio: 1;
-  translate: 0 -50%;
   display: grid;
   place-items: center;
   animation: orbIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
@@ -348,9 +360,9 @@ h3,
 .orb-ring text {
   fill: #fff;
   font-family: var(--font-display);
-  font-size: 15.5px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
 }
 .orb-core {
   position: relative;
@@ -375,7 +387,7 @@ h3,
   left: 50%;
   width: 0;
   height: 0;
-  transform: rotate(var(--a)) translateY(-168%) rotate(calc(var(--a) * -1));
+  transform: rotate(var(--a)) translateY(calc(var(--orb-r) * -1)) rotate(calc(var(--a) * -1));
 }
 .orb-chip {
   position: absolute;
@@ -383,13 +395,13 @@ h3,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px 6px 6px;
+  padding: 4px 11px 4px 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: #10301f;
-  font-size: 13.5px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
@@ -406,7 +418,7 @@ h3,
   border-radius: 999px;
   color: #fff;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.01em;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
@@ -416,12 +428,12 @@ h3,
 .orb-chip-icon {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   color: #fff;
 }
-.orb-chip-icon svg { width: 15px; height: 15px; }
+.orb-chip-icon svg { width: 12px; height: 12px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse {
   0% { transform: scale(0.8); opacity: 0.9; }
@@ -525,5 +537,13 @@ h3,
   .orb-chip,
   .orb-pulse {
     animation-duration: 0.01s;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-bg-frame {
+    inset: 5% 4%;
+    justify-content: center;
+    opacity: 0.55;
   }
 }

@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import FloatingNavbar from "./components/FloatingNavbar";
 import Hero from "./components/Hero";
 import { Story, Focus, Programs, Community, Partners, News, Join, Footer } from "./components/Sections";
+import DonateModal from "./components/DonateModal";
 import { useReveal } from "./hooks/useReveal";
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <Join />
       </main>
       <Footer />
+      <DonateModal />
     </div>
   );
 }

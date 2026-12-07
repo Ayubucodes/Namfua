@@ -63,5 +63,20 @@ export const news = [
 export const footerColumns = [
   { title: "Our work", links: [["Education", "#focus"], ["Health", "#focus"], ["Women's empowerment", "#focus"], ["Youth & children", "#focus"]] },
   { title: "Organisation", links: [["About Namfua", "#story"], ["How we work", "#focus"], ["Partners", "#partners"], ["News & stories", "#news"]] },
-  { title: "Get involved", links: [["Donate", "#join"], ["Volunteer", "#join"], ["Partner with us", "#join"], ["Subscribe", "#join"]] },
+  { title: "Get involved", links: [["Donate", "#donate"], ["Volunteer", "#join"], ["Partner with us", "#join"], ["Subscribe", "#join"]] },
 ];
+
+/**
+ * Donation details. Replace the placeholder values below with the real ones.
+ * QR code: overwrite /public/images/lipa-qr.png with your real Lipa QR image,
+ * then set qrIsSample to false to remove the "Sample" label.
+ */
+export const donation = {
+  lipaNumber: "000000",
+  lipaName: "Namfua Organisation Tanzania",
+  bankName: "Bank name",
+  accountName: "Namfua Organisation Tanzania",
+  accountNumber: "0000000000",
+  qrImage: "/images/lipa-qr.png",
+  qrIsSample: true,
+};
