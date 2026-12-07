@@ -105,8 +105,8 @@ export default function Hero() {
         </h1>
         <p className="hero-text">{slide.text}</p>
         <div className="hero-cta">
-          <Button variant="glass">Join our mission</Button>
-          <Button variant="link">See our programs</Button>
+          <Button variant="glass" href="#join">Join our mission</Button>
+          <Button variant="link" href="#programs">See our programs</Button>
         </div>
       </div>
 

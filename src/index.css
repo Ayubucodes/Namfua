@@ -1,9 +1,11 @@
 :root {
   /* Shared by the static and floating navbars so they always line up. */
   --nav-width: min(1040px, calc(100% - 28px));
-  --teal: #02838c;
-  --green: #0fa37f;
-  --gold: #e9bd72;
+  --green-900: #06392a;
+  --green-700: #0a6b4b;
+  --green: #12a15b;
+  --gold: #f7c531;
+  --cream: #fbfaf3;
   --ink: #151515;
   --font: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Figtree Variable", system-ui, sans-serif;
@@ -86,7 +88,7 @@ a {
 
 /* Black pill (navbar) */
 .btn-dark {
-  background: #161616;
+  background: var(--green-900);
   color: #fff;
   font-size: 14px;
   padding: 9px 18px;
@@ -98,7 +100,7 @@ a {
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
 }
 
-/* Frosted pill + teal arrow circle (hero) */
+/* Frosted pill + green arrow circle (hero) */
 .btn-glass {
   background: rgba(226, 226, 226, 0.88);
   backdrop-filter: blur(14px);
@@ -116,7 +118,7 @@ a {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #11a09a, #0a6f72);
+  background: radial-gradient(circle at 30% 30%, #1fc06f, #0a7a4a);
   color: #fff;
   transition: transform 0.25s ease;
 }
@@ -441,13 +443,6 @@ h3,
 }
 
 /* Placeholder section so the page scrolls */
-.placeholder-section {
-  min-height: 120vh;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  color: #777;
-}
 
 /* ───────── Responsive ───────── */
 @media (max-width: 1050px) {

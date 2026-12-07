@@ -4,6 +4,7 @@ import App from "./App";
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/bricolage-grotesque";
 import "./index.css";
+import "./sections.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
