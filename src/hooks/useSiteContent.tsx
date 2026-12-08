@@ -9,7 +9,7 @@ import { slides as defaultSlides, type Slide } from "../data/slides";
 
 export type Testimonial = { quote: string; who: string; where: string; image?: string };
 export type Partner = { name: string; logo: string; url?: string };
-export type NewsItem = { tag: string; date: string; title: string; text: string; image?: string };
+export type NewsItem = { slug?: string; tag: string; date: string; title: string; text: string; image?: string };
 
 type Site = {
   loaded: boolean;

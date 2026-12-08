@@ -41,7 +41,7 @@ export function Story() {
             transparently and reach many more communities.
           </p>
           <p className="motto">&ldquo;{MOTTO}.&rdquo;</p>
-          <Button variant="green" href="#focus">Read our full story</Button>
+          <Button variant="green" href="/about">Read our full story</Button>
         </div>
       </div>
     </section>
@@ -134,7 +134,7 @@ export function Community() {
             <h2>What our community says</h2>
             <p>Mothers, young people and partners on what changed when we worked together.</p>
           </div>
-          <a className="explore" href="#news">
+          <a className="explore" href="/stories">
             Explore more
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -200,7 +200,7 @@ export function News() {
         />
         <div className="card-grid">
           {news.map((n, i) => (
-            <a className="card reveal" href="#news" key={n.title} style={{ transitionDelay: `${i * 80}ms` }}>
+            <a className="card reveal" href={n.slug ? `/news/${n.slug}` : "/news"} key={n.title} style={{ transitionDelay: `${i * 80}ms` }}>
               <div className="card-img">
                 {n.image ? <img src={n.image} alt="" loading="lazy" /> : <div className="card-img-empty" />}
               </div>
@@ -213,6 +213,7 @@ export function News() {
             </a>
           ))}
         </div>
+        <div className="center reveal"><Button variant="outline" href="/news">View all news</Button></div>
       </div>
     </section>
   );

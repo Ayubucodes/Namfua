@@ -54,16 +54,16 @@ export const partners = [
 ];
 
 // SAMPLE news items: replace with real stories.
-export const news = [
-  { tag: "Announcement", date: "2026", title: "Namfua is officially registered as an NGO", text: "After years of community work since 2020, we have reached a milestone that lets us serve more families.", image: "/images/pic2.jpg" },
-  { tag: "Event", date: "2026", title: "Community health day reaches hundreds of families", text: "Screenings, health talks and nutrition guidance brought to villages that rarely see a clinic.", image: "/images/pic4.jpg" },
-  { tag: "Story", date: "2026", title: "From savings circle to small business", text: "How a group of women turned small weekly savings into thriving businesses.", image: "/images/pic3.jpg" },
+export const news: { slug?: string; tag: string; date: string; title: string; text: string; image?: string }[] = [
+  { slug: "namfua-officially-registered-as-an-ngo", tag: "Announcement", date: "2026", title: "Namfua is officially registered as an NGO", text: "After years of community work since 2020, we have reached a milestone that lets us serve more families.", image: "/images/pic2.jpg" },
+  { slug: "community-health-day-reaches-hundreds-of-families", tag: "Event", date: "2026", title: "Community health day reaches hundreds of families", text: "Screenings, health talks and nutrition guidance brought to villages that rarely see a clinic.", image: "/images/pic4.jpg" },
+  { slug: "from-savings-circle-to-small-business", tag: "Story", date: "2026", title: "From savings circle to small business", text: "How a group of women turned small weekly savings into thriving businesses.", image: "/images/pic3.jpg" },
 ];
 
 export const footerColumns = [
-  { title: "Our work", links: [["Education", "#focus"], ["Health", "#focus"], ["Women's empowerment", "#focus"], ["Youth & children", "#focus"]] },
-  { title: "Organisation", links: [["About Namfua", "#story"], ["How we work", "#focus"], ["Partners", "#partners"], ["News & stories", "#news"]] },
-  { title: "Get involved", links: [["Donate", "#donate"], ["Volunteer", "#join"], ["Partner with us", "#join"], ["Subscribe", "#join"]] },
+  { title: "Our work", links: [["Education", "/#focus"], ["Health", "/#focus"], ["Women's empowerment", "/#focus"], ["Youth & children", "/#focus"]] },
+  { title: "Organisation", links: [["About Namfua", "/about"], ["How we work", "/#focus"], ["Partners", "/#partners"], ["Stories", "/stories"], ["News", "/news"]] },
+  { title: "Get involved", links: [["Donate", "#donate"], ["Volunteer", "/#join"], ["Partner with us", "/#join"], ["Subscribe", "/#join"]] },
 ];
 
 /**
@@ -80,3 +80,177 @@ export const donation = {
   qrImage: "/images/lipa-qr.png",
   qrIsSample: true,
 };
+
+export type StoryCategory = "Education" | "Health" | "Women's empowerment" | "Youth";
+
+export type StoryItem = {
+  slug: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  place: string;
+  date: string;
+  readTime: string;
+  /** Paragraphs shown on the story page. The first entry starting with "> " is rendered as a pull-quote. */
+  body: string[];
+};
+
+// SAMPLE stories: replace with real stories (and photos) with the permission of the people featured.
+export const stories: StoryItem[] = [
+  {
+    slug: "a-uniform-a-book-a-future",
+    category: "Education",
+    title: "A uniform, a book and a future: Neema goes back to class",
+    excerpt: "When school fees became impossible, one mother thought her daughter's education was over. Then a mentor knocked on the door.",
+    image: "/images/pic1.jpg",
+    place: "Mwanza",
+    date: "March 2026",
+    readTime: "4 min read",
+    body: [
+      "Neema was eleven when she stopped going to school. Her mother, a small-scale farmer, had spent the last of the harvest money on medicine, and there was nothing left for fees, books or a uniform.",
+      "A Namfua volunteer heard about Neema's situation from a neighbour. Within a week, a mentor had visited the family, listened to their worries and enrolled Neema in the Girls' Education Support program.",
+      "> My daughter now goes to school every day with books and a uniform. For the first time we see her future clearly.",
+      "Today Neema is back in class, ranks among the top of her year in mathematics, and meets her mentor every month to talk about school, health and her dreams.",
+      "Her story is not unusual. Across the communities we serve, small amounts of support at the right moment keep girls learning, and that changes the course of an entire family.",
+    ],
+  },
+  {
+    slug: "from-savings-circle-to-small-business",
+    category: "Women's empowerment",
+    title: "From a weekly savings circle to a tailoring shop",
+    excerpt: "A group of women started saving a few thousand shillings each week. Two years later, they run businesses that employ others.",
+    image: "/images/pic3.jpg",
+    place: "Arusha",
+    date: "February 2026",
+    readTime: "5 min read",
+    body: [
+      "The circle began with twelve women, one notebook and a locked tin box. Each week every member contributed what she could, and each month one member received a small loan to invest.",
+      "Namfua trained the group in record keeping, pricing and customer care, then added a micro-grant for members with a clear business plan.",
+      "> The savings circle gave me the confidence and the capital to open my tailoring shop. Today I employ two other women.",
+      "The group has since repaid every loan on time. Members now pay school fees from their own income, and several have started training other women in nearby villages.",
+    ],
+  },
+  {
+    slug: "health-day-reaches-hundreds",
+    category: "Health",
+    title: "A community health day reaches hundreds of families",
+    excerpt: "Screenings, health talks and nutrition guidance came to villages that rarely see a clinic.",
+    image: "/images/pic4.jpg",
+    place: "Dodoma region",
+    date: "January 2026",
+    readTime: "3 min read",
+    body: [
+      "For many families in these villages, the nearest clinic is half a day away on foot. So Namfua brought the clinic to them.",
+      "Volunteer nurses offered blood pressure checks, child growth monitoring and vaccination referrals, while community health workers ran talks on nutrition, hygiene and safe motherhood.",
+      "Hundreds of people attended across two days. Dozens of children were referred for follow-up care, and several families received nutrition support for the first time.",
+      "The health day is now planned as a regular outreach, with local leaders helping to choose the villages that need it most.",
+    ],
+  },
+  {
+    slug: "the-peer-club-leader",
+    category: "Youth",
+    title: "The peer club leader: how digital skills built a voice",
+    excerpt: "A shy student became the leader of her community's youth club after learning to use computers and speak up.",
+    image: "/images/pic2.jpg",
+    place: "Dar es Salaam",
+    date: "December 2025",
+    readTime: "4 min read",
+    body: [
+      "Amina joined the youth skills program because she wanted to learn how to type. She stayed because she discovered she had something to say.",
+      "Over six months, she learned basic computer skills, how to prepare a presentation and how to lead a discussion. Her mentor encouraged her to start a peer-educator club at her school.",
+      "> Our mentor taught us digital skills and how to speak up. I now lead the peer club in my community.",
+      "The club now meets every week with more than thirty members, discussing school, health and the choices young people face. Amina plans to study education at university.",
+    ],
+  },
+  {
+    slug: "namfua-becomes-a-registered-ngo",
+    category: "Women's empowerment",
+    title: "Namfua becomes a registered NGO: what it means for families",
+    excerpt: "After years of community work since 2020, registration lets us partner openly, report transparently and serve more people.",
+    image: "/images/pic2.jpg",
+    place: "Tanzania",
+    date: "November 2025",
+    readTime: "3 min read",
+    body: [
+      "Namfua started in 2020 as a small group of neighbours who wanted to help women, youth and children left out of development.",
+      "In 2026 we became a registered NGO in Tanzania. For the families we serve, nothing changes about how we show up. What changes is how far we can reach.",
+      "Registration lets us receive grants, partner with schools and health facilities, and publish open reports about what we do with every contribution.",
+      "Thank you to every volunteer, donor and community leader who walked this road with us.",
+    ],
+  },
+  {
+    slug: "keeping-girls-in-school",
+    category: "Education",
+    title: "Keeping girls in school: lessons from our first mentors",
+    excerpt: "What our first group of mentors learned about why girls drop out, and what keeps them learning.",
+    image: "/images/pic1.jpg",
+    place: "Mwanza",
+    date: "October 2025",
+    readTime: "6 min read",
+    body: [
+      "When we started the mentorship program, we assumed fees were the biggest barrier. They matter, but our mentors quickly learned that the picture is wider.",
+      "Long walks to school, a lack of sanitary products, household duties and early marriage all push girls out of class, often quietly and gradually.",
+      "Mentors now check in with each girl and her family, connect them with health and protection support, and speak with teachers and local leaders about practical solutions.",
+      "The results are encouraging: attendance is up, and more girls are completing the school year. We will keep learning, and we will keep sharing what we find.",
+    ],
+  },
+];
+
+export type NewsPost = Omit<StoryItem, "category"> & { category: "Announcement" | "Event" | "Update" | "Story" };
+
+// SAMPLE news posts: replace with real announcements.
+export const newsPosts: NewsPost[] = [
+  {
+    slug: "namfua-officially-registered-as-an-ngo",
+    category: "Announcement",
+    title: "Namfua is officially registered as an NGO",
+    excerpt: "After years of community work since 2020, we have reached a milestone that lets us serve more families.",
+    image: "/images/pic2.jpg", place: "Tanzania", date: "2026", readTime: "3 min read",
+    body: [
+      "Namfua Organisation Tanzania is now a registered non-governmental organisation. The milestone comes after years of community work that began in 2020.",
+      "Registration lets us partner openly with schools, health facilities and local government, receive grants and publish transparent reports on how every contribution is used.",
+      "> Development is our voice. Registration makes that voice louder, and more accountable.",
+      "We thank every volunteer, donor and community leader who has walked this road with us. The work continues, with more reach and more responsibility.",
+    ],
+  },
+  {
+    slug: "community-health-day-reaches-hundreds-of-families",
+    category: "Event",
+    title: "Community health day reaches hundreds of families",
+    excerpt: "Screenings, health talks and nutrition guidance brought to villages that rarely see a clinic.",
+    image: "/images/pic4.jpg", place: "Dodoma region", date: "2026", readTime: "3 min read",
+    body: [
+      "Our latest health day brought nurses, community health workers and volunteers to villages far from the nearest clinic.",
+      "Families received blood pressure checks, child growth monitoring, nutrition guidance and referrals for follow-up care.",
+      "> For many families, this was the first time a health worker had come to their door.",
+      "Local leaders have asked us to return, and we are planning the next outreach with their help.",
+    ],
+  },
+  {
+    slug: "from-savings-circle-to-small-business",
+    category: "Story",
+    title: "From savings circle to small business",
+    excerpt: "How a group of women turned small weekly savings into thriving businesses.",
+    image: "/images/pic3.jpg", place: "Arusha", date: "2026", readTime: "5 min read",
+    body: [
+      "A dozen women, one notebook and a locked tin box: that is how this savings circle began.",
+      "With training in record keeping and pricing, and a small micro-grant for the strongest plans, members opened shops, started farming ventures and began hiring other women.",
+      "> The group has repaid every loan on time, and members now pay school fees from their own income.",
+      "We are now supporting the group to train women in nearby villages.",
+    ],
+  },
+  {
+    slug: "mentor-training-for-girls-education",
+    category: "Update",
+    title: "New mentors trained for the Girls' Education Support program",
+    excerpt: "A fresh group of volunteer mentors completes training and starts visiting families this term.",
+    image: "/images/pic1.jpg", place: "Mwanza", date: "2026", readTime: "2 min read",
+    body: [
+      "Twenty new volunteer mentors have completed a week of training in listening, child protection and practical support for girls at risk of dropping out.",
+      "Each mentor will be paired with a small group of girls and will visit their families every month.",
+      "> A mentor is often the first adult who asks a girl what she wants to become.",
+      "Applications for the next mentor intake will open soon. Follow our updates to be the first to hear.",
+    ],
+  },
+];
