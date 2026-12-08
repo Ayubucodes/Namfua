@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
 import Button from "./Button";
 import Logo from "./Logo";
+import { useSiteContent } from "../hooks/useSiteContent";
+import { subscribe } from "../lib/api";
 import {
-  MOTTO, focusAreas, howWeWork, programs,
-  testimonials, partners, news, footerColumns,
+  MOTTO, focusAreas, howWeWork, footerColumns,
 } from "../data/content";
 
 function Heading({ eyebrow, title, text, light = false }: { eyebrow: string; title: string; text?: string; light?: boolean }) {
@@ -82,6 +83,7 @@ export function Focus() {
 }
 
 export function Programs() {
+  const { programs } = useSiteContent();
   return (
     <section className="section" id="programs">
       <div className="container">
@@ -123,6 +125,7 @@ export function Programs() {
 }
 
 export function Community() {
+  const { testimonials } = useSiteContent();
   return (
     <section className="section section-cream" id="community">
       <div className="container">
@@ -144,7 +147,7 @@ export function Community() {
               <span className="quote-mark" aria-hidden="true">&ldquo;</span>
               <blockquote>{t.quote}</blockquote>
               <figcaption>
-                <img src={t.image} alt="" loading="lazy" />
+                {t.image ? <img src={t.image} alt="" loading="lazy" /> : <span className="avatar-letter">{t.who[0]}</span>}
                 <span><strong>{t.who}</strong><small>{t.where}</small></span>
               </figcaption>
             </figure>
@@ -156,7 +159,10 @@ export function Community() {
 }
 
 export function Partners() {
-  const row = [...partners, ...partners];
+  const { partners } = useSiteContent();
+  // repeat the list so the scrolling strip always fills the screen, then twice for a seamless loop
+  const base = partners.length >= 6 ? partners : Array.from({ length: Math.ceil(6 / partners.length) * partners.length }, (_, i) => partners[i % partners.length]);
+  const row = [...base, ...base];
   return (
     <section className="section" id="partners">
       <div className="container">
@@ -169,7 +175,9 @@ export function Partners() {
       <div className="marquee reveal" aria-label="Partner logos">
         <div className="marquee-track">
           {row.map((p, i) => (
-            <span className="partner" key={i}><img src={p.logo} alt={p.name} loading="lazy" /></span>
+            <span className="partner" key={i}>
+              {p.url ? <a href={p.url} target="_blank" rel="noreferrer"><img src={p.logo} alt={p.name} loading="lazy" /></a> : <img src={p.logo} alt={p.name} loading="lazy" />}
+            </span>
           ))}
         </div>
       </div>
@@ -181,6 +189,7 @@ export function Partners() {
 }
 
 export function News() {
+  const { news } = useSiteContent();
   return (
     <section className="section section-tint" id="news">
       <div className="container">
@@ -193,7 +202,7 @@ export function News() {
           {news.map((n, i) => (
             <a className="card reveal" href="#news" key={n.title} style={{ transitionDelay: `${i * 80}ms` }}>
               <div className="card-img">
-                <img src={n.image} alt="" loading="lazy" />
+                {n.image ? <img src={n.image} alt="" loading="lazy" /> : <div className="card-img-empty" />}
               </div>
               <div className="card-body">
                 <div className="meta"><span className="tag">{n.tag}</span><time>{n.date}</time></div>
@@ -211,9 +220,17 @@ export function News() {
 
 export function Join() {
   const [sent, setSent] = useState(false);
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault(); // TODO: connect to your email/newsletter service
-    setSent(true);
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    const r = await subscribe(email);
+    setBusy(false);
+    if (r.ok) setSent(true);
+    else setError(r.error || "Something went wrong");
   };
   return (
     <section className="section" id="join">
@@ -245,8 +262,9 @@ export function Join() {
               <p className="thanks">Thank you! You're on the list.</p>
             ) : (
               <form onSubmit={onSubmit}>
-                <input type="email" required placeholder="Email address" aria-label="Email address" />
-                <Button type="submit" variant="green">Subscribe</Button>
+                <input type="email" required placeholder="Email address" aria-label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <Button type="submit" variant="green">{busy ? "Sending…" : "Subscribe"}</Button>
+                {error && <p className="sub-error" role="alert">{error}</p>}
               </form>
             )}
           </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { slides, type CardIcon } from "../data/slides";
+import { type CardIcon } from "../data/slides";
+import { useSiteContent } from "../hooks/useSiteContent";
 import Button from "./Button";
 
 const SLIDE_MS = 7000;
@@ -53,6 +54,7 @@ const ORB_CHIPS: { label: string; icon: CardIcon; color: string }[] = [
 ];
 
 export default function Hero() {
+  const { slides } = useSiteContent();
   const [index, setIndex] = useState(0);
   const [focus, setFocus] = useState(0);
 
@@ -67,9 +69,9 @@ export default function Hero() {
       SLIDE_MS
     );
     return () => window.clearInterval(t);
-  }, [index]);
+  }, [index, slides.length]);
 
-  const slide = slides[index];
+  const slide = slides[index % slides.length];
 
   return (
     <section className="hero" id="journey">

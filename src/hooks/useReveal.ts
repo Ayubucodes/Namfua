@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 /** Adds `.is-in` to every `.reveal` element as it scrolls into view. */
-export function useReveal() {
+export function useReveal(version: unknown = 0) {
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement>(".reveal");
     if (!("IntersectionObserver" in window)) {
@@ -23,5 +23,5 @@ export function useReveal() {
     );
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, []);
+  }, [version]);
 }

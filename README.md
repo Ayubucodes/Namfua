@@ -10,6 +10,10 @@ Stack: React 18 + TypeScript + Vite.
 npm install
 npm run dev      # http://localhost:5173
 npm run build
+
+prod
+npm run build 
+ npx wrangler deploy
 ```
 
 ## What is built so far

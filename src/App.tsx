@@ -4,9 +4,11 @@ import Hero from "./components/Hero";
 import { Story, Focus, Programs, Community, Partners, News, Join, Footer } from "./components/Sections";
 import DonateModal from "./components/DonateModal";
 import { useReveal } from "./hooks/useReveal";
+import { SiteContentProvider, useSiteContent } from "./hooks/useSiteContent";
 
-export default function App() {
-  useReveal();
+function Page() {
+  const { loaded } = useSiteContent();
+  useReveal(loaded); // re-scan once API content has rendered
   return (
     <div id="top">
       <Navbar />
@@ -24,5 +26,13 @@ export default function App() {
       <Footer />
       <DonateModal />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SiteContentProvider>
+      <Page />
+    </SiteContentProvider>
   );
 }
