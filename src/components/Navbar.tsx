@@ -1,6 +1,7 @@
 import Logo from "./Logo";
 import NavLinks from "./NavLinks";
 import Button from "./Button";
+import MobileMenu from "./MobileMenu";
 import { useScrolled } from "../hooks/useScrolled";
 
 /** Static navbar at the top of the page. It slides away as soon as scrolling starts,
@@ -13,6 +14,7 @@ export default function Navbar() {
       <Logo />
       <NavLinks />
       <Button href="#donate">Donate Now</Button>
+      <MobileMenu />
     </header>
   );
 }

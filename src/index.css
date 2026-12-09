@@ -511,6 +511,9 @@ h3,
   .hero-orb {
     display: none;
   }
+  .menu-btn {
+    display: flex;
+  }
   .hero-content {
     max-width: 90%;
   }
@@ -518,6 +521,14 @@ h3,
 @media (max-width: 600px) {
   .hero {
     border-radius: 32px;
+    height: min(74svh, 560px);
+    min-height: 440px;
+  }
+  .hero-text {
+    margin-top: 16px;
+  }
+  .hero-cta {
+    margin-top: 20px;
   }
   .hero-dots {
     right: auto;
@@ -547,3 +558,19 @@ h3,
     opacity: 0.55;
   }
 }
+
+/* ───────── Mobile menu ───────── */
+.menu-btn { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; margin-left: 10px; padding: 0 11px; border: 0; border-radius: 50%; background: rgba(6, 57, 42, 0.08); cursor: pointer; flex: none; }
+.menu-btn span { display: block; height: 2px; border-radius: 2px; background: var(--green-900); transition: transform .3s, opacity .2s; }
+.menu-btn.is-open { position: relative; z-index: 95; }
+.menu-btn.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.is-open span:nth-child(2) { opacity: 0; }
+.menu-btn.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu { position: fixed; inset: 0; z-index: 90; background: rgba(5, 30, 22, 0.55); backdrop-filter: blur(6px); animation: menuFade .25s ease both; }
+.mobile-menu nav { position: absolute; top: 70px; left: 12px; right: 12px; display: flex; flex-direction: column; padding: 12px; border-radius: 28px; background: #fdfcfa; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); animation: menuDrop .35s cubic-bezier(.22,1,.36,1) both; }
+.mobile-menu nav a { padding: 15px 18px; border-radius: 16px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--green-900); }
+.mobile-menu nav a:active, .mobile-menu nav a:hover { background: #eaf6ee; }
+.mobile-menu .mobile-donate { margin-top: 8px; text-align: center; background: var(--green-900); color: #fff; }
+.mobile-menu .mobile-donate:hover { background: var(--green-700); }
+@keyframes menuFade { from { opacity: 0; } }
+@keyframes menuDrop { from { opacity: 0; transform: translateY(-14px) scale(.98); } }

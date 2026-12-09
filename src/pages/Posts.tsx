@@ -94,23 +94,7 @@ export function PostList({ kind }: { kind: Kind }) {
           )}
         </div>
       </section>
-      <section className="section section-tint"><div className="container"><CtaBand /></div></section>
     </>
-  );
-}
-
-export function CtaBand() {
-  return (
-    <div className="cta-band reveal">
-      <div>
-        <h2>Be part of the next story</h2>
-        <p>Your support keeps girls in school, brings clinics to villages and helps women build businesses.</p>
-      </div>
-      <div className="cta-actions">
-        <Button variant="yellow" href="#donate">Donate now</Button>
-        <Button variant="light" href="/#join">Volunteer</Button>
-      </div>
-    </div>
   );
 }
 
@@ -201,7 +185,6 @@ export function PostDetail({ kind, slug }: { kind: Kind; slug: string }) {
           </aside>
         </div>
       </section>
-      <section className="section section-tint"><div className="container"><CtaBand /></div></section>
     </>
   );
 }

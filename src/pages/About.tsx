@@ -14,8 +14,8 @@ export default function About() {
       <Story />
       <section className="section section-cream">
         <div className="container mv">
-          <div className="mv-card"><span className="eyebrow">Our mission</span><p>To stand beside women, youth and children with education, health and opportunity, so they can lead their own development.</p></div>
-          <div className="mv-card"><span className="eyebrow">Our vision</span><p>Resilient Tanzanian communities where every girl learns, every family is healthy and every voice is heard.</p></div>
+          <div className="mv-card"><span className="eyebrow">Our mission</span><p>To support our nation in the development of the education and healthcare sectors.</p></div>
+          <div className="mv-card"><span className="eyebrow">Our vision</span><p>To empower women, youth and children in the education and health sectors.</p></div>
         </div>
       </section>
       <Focus />

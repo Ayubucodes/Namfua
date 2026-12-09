@@ -3,7 +3,7 @@ import { usePath } from "../lib/router";
 export const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Focus Areas", href: "/#focus" },
-  { label: "Our Work", href: "/#programs" },
+  { label: "Our Work", href: "/programs" },
   { label: "Stories", href: "/stories" },
   { label: "News", href: "/news" },
   { label: "Contact", href: "/#join" },

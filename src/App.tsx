@@ -6,6 +6,7 @@ import { Story, Focus, Programs, Community, Partners, News, Join, Footer } from 
 import DonateModal from "./components/DonateModal";
 import About from "./pages/About";
 import { PostList, PostDetail } from "./pages/Posts";
+import { ProgramList, ProgramDetailPage } from "./pages/Programs";
 import WhatsAppButton from "./components/WhatsAppButton";
 import { useReveal } from "./hooks/useReveal";
 import { SiteContentProvider, useSiteContent } from "./hooks/useSiteContent";
@@ -30,6 +31,8 @@ function Route({ path }: { path: string }) {
   if (path === "/about") return <About />;
   if (path === "/stories") return <PostList kind="stories" />;
   if (path.startsWith("/stories/")) return <PostDetail kind="stories" slug={path.slice(9)} />;
+  if (path === "/programs") return <ProgramList />;
+  if (path.startsWith("/programs/")) return <ProgramDetailPage slug={path.slice(10)} />;
   if (path === "/news") return <PostList kind="news" />;
   if (path.startsWith("/news/")) return <PostDetail kind="news" slug={path.slice(6)} />;
   return <Home />;
@@ -42,8 +45,8 @@ function Page() {
   useReveal(`${loaded}${path}`); // re-scan after API content or a page change
 
   useEffect(() => {
-    const titles: Record<string, string> = { "/about": "About", "/stories": "Stories", "/news": "News" };
-    const t = titles[path] ?? (path.startsWith("/stories/") ? "Story" : path.startsWith("/news/") ? "News" : "");
+    const titles: Record<string, string> = { "/about": "About", "/stories": "Stories", "/news": "News", "/programs": "Our Work" };
+    const t = titles[path] ?? (path.startsWith("/stories/") ? "Story" : path.startsWith("/news/") ? "News" : path.startsWith("/programs/") ? "Program" : "");
     document.title = t ? `${t} | Namfua` : "Namfua | Empowering women, youth and children";
   }, [path]);
 

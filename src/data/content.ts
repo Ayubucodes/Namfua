@@ -61,7 +61,7 @@ export const news: { slug?: string; tag: string; date: string; title: string; te
 ];
 
 export const footerColumns = [
-  { title: "Our work", links: [["Education", "/#focus"], ["Health", "/#focus"], ["Women's empowerment", "/#focus"], ["Youth & children", "/#focus"]] },
+  { title: "Our work", links: [["Education", "/programs"], ["Health", "/#focus"], ["Women's empowerment", "/#focus"], ["Youth & children", "/#focus"]] },
   { title: "Organisation", links: [["About Namfua", "/about"], ["How we work", "/#focus"], ["Partners", "/#partners"], ["Stories", "/stories"], ["News", "/news"]] },
   { title: "Get involved", links: [["Donate", "#donate"], ["Volunteer", "/#join"], ["Partner with us", "/#join"], ["Subscribe", "/#join"]] },
 ];
@@ -254,3 +254,57 @@ export const newsPosts: NewsPost[] = [
     ],
   },
 ];
+
+export const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, "and").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export type ProgramDetail = {
+  overview: string[];
+  highlights: { title: string; text: string }[];
+  steps: string[];
+  who: string;
+  where: string;
+};
+
+// SAMPLE program details keyed by slugify(program title). Programs added from the admin portal fall back to a generic page.
+export const programDetails: Record<string, ProgramDetail> = {
+  "girls-education-support": {
+    overview: [
+      "Too many girls leave school because of fees, long distances or household duties. The Girls' Education Support program removes those barriers one family at a time.",
+      "Each girl is paired with a mentor who visits her family, follows her progress and connects her with health and protection support when needed.",
+    ],
+    highlights: [
+      { title: "School essentials", text: "Fees, books, uniforms and sanitary products." },
+      { title: "Personal mentor", text: "Monthly check-ins with the girl, her family and her teachers." },
+      { title: "Safe & supported", text: "Referral to child protection and health services." },
+    ],
+    steps: ["Families and teachers identify girls at risk of dropping out", "A mentor visits and agrees a support plan", "Namfua covers school essentials each term", "Progress is reviewed and shared with the family"],
+    who: "Girls in primary and secondary school", where: "Mwanza and surrounding districts",
+  },
+  "community-health-outreach": {
+    overview: [
+      "Many villages are half a day from the nearest clinic. Community Health Outreach brings care to them with mobile clinics, health talks and nutrition support.",
+      "Local health workers and volunteers lead the sessions, so knowledge stays in the community long after we leave.",
+    ],
+    highlights: [
+      { title: "Mobile clinics", text: "Screenings, growth monitoring and referrals." },
+      { title: "Health talks", text: "Hygiene, nutrition and safe motherhood." },
+      { title: "Nutrition support", text: "Guidance and support for the youngest children." },
+    ],
+    steps: ["Village leaders help choose where we go", "Volunteers and nurses set up a health day", "Families are screened and advised", "Referrals are followed up after the visit"],
+    who: "Families, mothers and young children", where: "Rural villages in Dodoma region",
+  },
+  "women-skills-and-savings-circles": {
+    overview: [
+      "Women who control their own income lift whole families. This program combines practical skills training with savings groups and micro-grants.",
+      "Groups save together every week, lend to each other and graduate to small businesses that last.",
+    ],
+    highlights: [
+      { title: "Skills training", text: "Tailoring, farming, record keeping and pricing." },
+      { title: "Savings circles", text: "Weekly savings and fair, group-managed loans." },
+      { title: "Micro-grants", text: "Seed funding for the strongest business plans." },
+    ],
+    steps: ["Women form a savings group", "The group completes skills and money training", "Members borrow from the circle to start ventures", "Strong plans receive a micro-grant"],
+    who: "Women and women's groups", where: "Arusha and nearby communities",
+  },
+};

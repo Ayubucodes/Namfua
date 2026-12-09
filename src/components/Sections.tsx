@@ -4,7 +4,7 @@ import Logo from "./Logo";
 import { useSiteContent } from "../hooks/useSiteContent";
 import { subscribe } from "../lib/api";
 import {
-  MOTTO, focusAreas, howWeWork, footerColumns,
+  MOTTO, focusAreas, howWeWork, footerColumns, slugify,
 } from "../data/content";
 
 function Heading({ eyebrow, title, text, light = false }: { eyebrow: string; title: string; text?: string; light?: boolean }) {
@@ -96,7 +96,7 @@ export function Programs() {
           {programs.map((p, i) => (
             <a
               className={`pcard reveal ${p.image ? "" : "pcard-plain"} ${p.badge === "Now open" ? "is-open" : ""}`}
-              href={p.href}
+              href={`/programs/${slugify(p.title)}`}
               key={p.title}
               style={{ transitionDelay: `${i * 80}ms` }}
             >
@@ -119,6 +119,7 @@ export function Programs() {
             </a>
           ))}
         </div>
+        <div className="center reveal"><Button variant="outline" href="/programs">View all programs</Button></div>
       </div>
     </section>
   );
