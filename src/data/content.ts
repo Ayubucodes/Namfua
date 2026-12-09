@@ -62,8 +62,8 @@ export const news: { slug?: string; tag: string; date: string; title: string; te
 
 export const footerColumns = [
   { title: "Our work", links: [["Education", "/programs"], ["Health", "/#focus"], ["Women's empowerment", "/#focus"], ["Youth & children", "/#focus"]] },
-  { title: "Organisation", links: [["About Namfua", "/about"], ["How we work", "/#focus"], ["Partners", "/#partners"], ["Stories", "/stories"], ["News", "/news"]] },
-  { title: "Get involved", links: [["Donate", "#donate"], ["Volunteer", "/#join"], ["Partner with us", "/#join"], ["Subscribe", "/#join"]] },
+  { title: "Organisation", links: [["About Namfua", "/about"], ["How we work", "/#focus"], ["Partners", "/#partners"], ["Stories", "/stories"], ["News", "/news"], ["Gallery", "/gallery"]] },
+  { title: "Get involved", links: [["Donate", "#donate"], ["Volunteer", "/contact?topic=volunteer"], ["Partner with us", "/contact?topic=partner"], ["Subscribe", "/#join"]] },
 ];
 
 /**

@@ -7,6 +7,9 @@ import DonateModal from "./components/DonateModal";
 import About from "./pages/About";
 import { PostList, PostDetail } from "./pages/Posts";
 import { ProgramList, ProgramDetailPage } from "./pages/Programs";
+import Gallery from "./pages/Gallery";
+import Contact from "./pages/Contact";
+import { AnnouncementBar, UpcomingEvent } from "./components/Features";
 import WhatsAppButton from "./components/WhatsAppButton";
 import { useReveal } from "./hooks/useReveal";
 import { SiteContentProvider, useSiteContent } from "./hooks/useSiteContent";
@@ -19,6 +22,7 @@ function Home() {
       <Story />
       <Focus />
       <Programs />
+      <UpcomingEvent />
       <Community />
       <Partners />
       <News />
@@ -29,6 +33,8 @@ function Home() {
 
 function Route({ path }: { path: string }) {
   if (path === "/about") return <About />;
+  if (path === "/gallery") return <Gallery />;
+  if (path === "/contact") return <Contact />;
   if (path === "/stories") return <PostList kind="stories" />;
   if (path.startsWith("/stories/")) return <PostDetail kind="stories" slug={path.slice(9)} />;
   if (path === "/programs") return <ProgramList />;
@@ -45,13 +51,14 @@ function Page() {
   useReveal(`${loaded}${path}`); // re-scan after API content or a page change
 
   useEffect(() => {
-    const titles: Record<string, string> = { "/about": "About", "/stories": "Stories", "/news": "News", "/programs": "Our Work" };
+    const titles: Record<string, string> = { "/about": "About", "/stories": "Stories", "/news": "News", "/programs": "Our Work", "/gallery": "Gallery", "/contact": "Contact" };
     const t = titles[path] ?? (path.startsWith("/stories/") ? "Story" : path.startsWith("/news/") ? "News" : path.startsWith("/programs/") ? "Program" : "");
     document.title = t ? `${t} | Namfua` : "Namfua | Empowering women, youth and children";
   }, [path]);
 
   return (
     <div id="top">
+      <AnnouncementBar />
       <Navbar />
       <FloatingNavbar />
       <main key={path}>

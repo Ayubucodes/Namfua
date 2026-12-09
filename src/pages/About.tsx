@@ -1,5 +1,6 @@
 import PageBanner from "../components/PageBanner";
 import { Story, Focus } from "../components/Sections";
+import { Values, Team } from "../components/Features";
 
 export default function About() {
   return (
@@ -19,6 +20,8 @@ export default function About() {
         </div>
       </section>
       <Focus />
+      <Values />
+      <Team />
     </>
   );
 }

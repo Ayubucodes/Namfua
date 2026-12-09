@@ -3,6 +3,7 @@ import Button from "./Button";
 import Logo from "./Logo";
 import { useSiteContent } from "../hooks/useSiteContent";
 import { subscribe } from "../lib/api";
+import { SocialLinks } from "../pages/Contact";
 import {
   MOTTO, focusAreas, howWeWork, footerColumns, slugify,
 } from "../data/content";
@@ -183,7 +184,7 @@ export function Partners() {
         </div>
       </div>
       <div className="container center reveal">
-        <Button variant="outline" href="#join">Become a partner</Button>
+        <Button variant="outline" href="/contact?topic=partner">Become a partner</Button>
       </div>
     </section>
   );
@@ -247,8 +248,8 @@ export function Join() {
             </p>
             <div className="join-actions">
               <Button variant="yellow" href="#donate">Donate now</Button>
-              <Button variant="light" href="#join">Partner with us</Button>
-              <Button variant="link" href="#join">Or volunteer with us</Button>
+              <Button variant="light" href="/contact?topic=partner">Partner with us</Button>
+              <Button variant="link" href="/contact?topic=volunteer">Or volunteer with us</Button>
             </div>
           </div>
           <div className="join-news">
@@ -284,6 +285,7 @@ export function Footer() {
           <Logo light />
           <p>{MOTTO}. Standing with women, youth and children across Tanzania.</p>
           <p className="muted">Working since 2020 · Registered NGO 2026</p>
+          <SocialLinks />
         </div>
         {footerColumns.map((c) => (
           <div key={c.title}>
@@ -299,6 +301,7 @@ export function Footer() {
       <div className="container footer-bottom">
         <span>© 2026 Namfua Organisation Tanzania</span>
         <span className="footer-legal">
+          <a href="/contact">Contact</a>
           <a href="#top">Privacy Policy</a>
           <a href="#top">Child Protection Policy</a>
           <a href="#top">Terms</a>

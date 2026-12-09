@@ -6,7 +6,8 @@ export const NAV_LINKS = [
   { label: "Our Work", href: "/programs" },
   { label: "Stories", href: "/stories" },
   { label: "News", href: "/news" },
-  { label: "Contact", href: "/#join" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function NavLinks() {
