@@ -14,6 +14,7 @@ npm run build
 prod
 npm run build 
  npx wrangler deploy
+ npx wrangler tail namfua-frontend
 ```
 
 ## What is built so far

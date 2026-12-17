@@ -9,8 +9,9 @@ import { PostList, PostDetail } from "./pages/Posts";
 import { ProgramList, ProgramDetailPage } from "./pages/Programs";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
-import { AnnouncementBar, UpcomingEvent } from "./components/Features";
+import { UpcomingEvent } from "./components/Features";
 import WhatsAppButton from "./components/WhatsAppButton";
+import FabMenu from "./components/FabMenu";
 import { useReveal } from "./hooks/useReveal";
 import { SiteContentProvider, useSiteContent } from "./hooks/useSiteContent";
 import { usePath, useLinkInterceptor } from "./lib/router";
@@ -58,7 +59,6 @@ function Page() {
 
   return (
     <div id="top">
-      <AnnouncementBar />
       <Navbar />
       <FloatingNavbar />
       <main key={path}>
@@ -67,6 +67,7 @@ function Page() {
       <Footer />
       <DonateModal />
       <WhatsAppButton />
+      <FabMenu />
     </div>
   );
 }
