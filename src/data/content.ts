@@ -72,13 +72,13 @@ export const footerColumns = [
  * then set qrIsSample to false to remove the "Sample" label.
  */
 export const donation = {
-  lipaNumber: "000000",
-  lipaName: "Namfua Organisation Tanzania",
+  lipaNumber: "434692265",
+  lipaName: "NAMFUA ORGANIZATION TANZANIA", // as registered with Mixx by Yas
   bankName: "Bank name",
   accountName: "Namfua Organisation Tanzania",
   accountNumber: "0000000000",
   qrImage: "/images/lipa-qr.png",
-  qrIsSample: true,
+  qrIsSample: false,
 };
 
 export type StoryCategory = "Education" | "Health" | "Women's empowerment" | "Youth";
