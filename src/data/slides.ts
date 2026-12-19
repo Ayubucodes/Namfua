@@ -25,7 +25,7 @@ export type Slide = {
 export const slides: Slide[] = [
   {
     id: "education",
-    image: "/images/pic1.jpg",
+    image: "/images/namfua/group-1.jpg",
     fallback:
       "radial-gradient(circle at 70% 30%, #2f6b4f 0%, transparent 55%), linear-gradient(135deg, #0d2b22, #1c4a3a 60%, #0a1f19)",
     line1: "Every girl in school.",
@@ -39,7 +39,7 @@ export const slides: Slide[] = [
   },
   {
     id: "health",
-    image: "/images/pic2.jpg",
+    image: "/images/namfua/supplies.jpg",
     fallback:
       "radial-gradient(circle at 25% 35%, #b8573a 0%, transparent 50%), linear-gradient(135deg, #2a1410, #5a2a1c 60%, #1a0d0a)",
     line1: "Healthy children.",
@@ -53,7 +53,7 @@ export const slides: Slide[] = [
   },
   {
     id: "women",
-    image: "/images/pic3.jpg",
+    image: "/images/namfua/group-4.jpg",
     fallback:
       "radial-gradient(circle at 75% 60%, #c9972f 0%, transparent 50%), linear-gradient(135deg, #2b1f0a, #5b4413 60%, #1c1406)",
     line1: "Empowered women.",
@@ -67,7 +67,7 @@ export const slides: Slide[] = [
   },
   {
     id: "youth",
-    image: "/images/pic4.jpg",
+    image: "/images/namfua/group-2.jpg",
     fallback:
       "radial-gradient(circle at 30% 70%, #3b6fb6 0%, transparent 50%), linear-gradient(135deg, #0b1a30, #1b3a66 60%, #07111f)",
     line1: "Bold young leaders.",

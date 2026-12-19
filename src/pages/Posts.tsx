@@ -9,12 +9,12 @@ const CONFIG = {
   stories: {
     label: "Stories", base: "/stories", eyebrow: "Stories", title: "Stories from our communities",
     text: "Real people, real change. Read how women, young people and families are shaping their own development.",
-    image: "/images/pic3.jpg", posts: stories as StoryItem[], cta: "Read the story",
+    image: "/images/namfua/group-1.jpg", posts: stories as StoryItem[], cta: "Read the story",
   },
   news: {
     label: "News", base: "/news", eyebrow: "News & updates", title: "Latest news from Namfua",
     text: "Milestones, event recaps and announcements from across the Namfua community.",
-    image: "/images/pic4.jpg", posts: newsPosts as StoryItem[], cta: "Read the news",
+    image: "/images/namfua/group-5.jpg", posts: newsPosts as StoryItem[], cta: "Read the news",
   },
 } as const;
 

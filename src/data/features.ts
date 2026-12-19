@@ -34,27 +34,25 @@ export const values = [
 
 // SAMPLE team: replace the roles with real names, photos and bios.
 export const team = [
-  { name: "Executive Director", role: "Leadership", image: "/images/manager1.jpg" },
-  { name: "Programs Lead", role: "Education & health programs", image: "/images/manager2.jpg" },
-  { name: "Communications Lead", role: "Stories & partnerships", image: "/images/manager3.jpg" },
+  { name: "Renalda B Namfua", role: "Executive Director", image: "/images/member1.png" },
+  { name: "Idris Njelu", role: "Education Programs Lead", image: "/images/member3.jpg" },
+  { name: "Gilbert Kifunda", role: "Member", image: "/images/member2.jpg" },
 ];
 
 export type GalleryItem = { src: string; caption: string; year: number };
 
-// SAMPLE gallery: add more photos to /public/images and list them here.
-const base = [
-  { src: "/images/pic1.jpg", caption: "Girls' education mentoring visit" },
-  { src: "/images/pic2.jpg", caption: "Community gathering" },
-  { src: "/images/pic3.jpg", caption: "Women's savings circle meeting" },
-  { src: "/images/pic4.jpg", caption: "Community health day" },
+// Gallery: add photos to /public/images/namfua and list them here with their year.
+export const gallery: GalleryItem[] = [
+  { src: "/images/namfua/group-1.jpg", caption: "Visit to Ahsante Community Tanzania (ACT) Orphanage Center", year: 2026 },
+  { src: "/images/namfua/supplies.jpg", caption: "Supplies donated by Namfua", year: 2026 },
+  { src: "/images/namfua/group-2.jpg", caption: "Namfua volunteers with the children and caregivers", year: 2026 },
+  { src: "/images/namfua/group-3.jpg", caption: "Together on the donation day", year: 2026 },
+  { src: "/images/namfua/group-4.jpg", caption: "Sharing food and essentials", year: 2026 },
+  { src: "/images/namfua/group-5.jpg", caption: "Community visit", year: 2026 },
+  { src: "/images/namfua/banner-team.jpg", caption: "Our mission and vision", year: 2026 },
+  { src: "/images/namfua/act-center.jpg", caption: "Ahsante Community Tanzania (ACT) Orphanage Center", year: 2026 },
 ];
-export const galleryYears = [2026, 2025, 2024, 2023];
-export const gallery: GalleryItem[] = galleryYears.flatMap((year, yi) =>
-  Array.from({ length: 10 }, (_, i) => {
-    const b = base[(i + yi) % base.length];
-    return { src: b.src, caption: `${b.caption} · ${year}`, year };
-  })
-);
+export const galleryYears = [...new Set(gallery.map((g) => g.year))];
 
 export const contactInfo = {
   phone: "+255 768 507 970",

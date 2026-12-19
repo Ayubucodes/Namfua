@@ -14,7 +14,7 @@ export function ProgramList() {
       <PageBanner
         eyebrow="What we do" title="Programs that change lives"
         text="Namfua designs and runs programs that help women, young people and children grow into changemakers in their communities."
-        image="/images/pic1.jpg" crumbs={[{ label: "Our Work" }]}
+        image="/images/namfua/supplies.jpg" crumbs={[{ label: "Our Work" }]}
       />
       <section className="section">
         <div className="container">
@@ -61,7 +61,7 @@ export function ProgramDetailPage({ slug }: { slug: string }) {
 
   return (
     <>
-      <PageBanner eyebrow={p.badge} title={p.title} text={p.text} image={p.image || "/images/pic2.jpg"} crumbs={[{ label: "Our Work", href: "/programs" }, { label: p.title }]} />
+      <PageBanner eyebrow={p.badge} title={p.title} text={p.text} image={p.image || "/images/namfua/group-2.jpg"} crumbs={[{ label: "Our Work", href: "/programs" }, { label: p.title }]} />
       <section className="section">
         <div className="container post-layout">
           <article className="article">
@@ -106,7 +106,7 @@ export function ProgramDetailPage({ slug }: { slug: string }) {
                 <ul className="side-list">
                   {others.map((o) => (
                     <li key={o.title}><a href={`/programs/${slugify(o.title)}`}>
-                      {o.image ? <img src={o.image} alt="" loading="lazy" /> : <img src="/images/pic2.jpg" alt="" />}
+                      {o.image ? <img src={o.image} alt="" loading="lazy" /> : <img src="/images/namfua/group-2.jpg" alt="" />}
                       <span><strong>{o.title}</strong><small>{o.badge}</small></span>
                     </a></li>
                   ))}

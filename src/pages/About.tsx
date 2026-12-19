@@ -9,7 +9,7 @@ export default function About() {
         eyebrow="About us"
         title="About Namfua"
         text="Development is our voice. Learn who we are, what we believe and how we work."
-        image="/images/pic1.jpg"
+        image="/images/namfua/group-2.jpg"
         crumbs={[{ label: "About" }]}
       />
       <Story />

@@ -85,7 +85,7 @@ export function UpcomingEvent() {
   return (
     <section className="section event" id="event">
       <div className="container">
-        <div className="event-card reveal" style={{ backgroundImage: "linear-gradient(rgba(5,50,36,.88), rgba(5,50,36,.94)), url(/images/pic4.jpg)" }}>
+        <div className="event-card reveal" style={{ backgroundImage: "linear-gradient(rgba(5,50,36,.88), rgba(5,50,36,.94)), url(/images/namfua/group-5.jpg)" }}>
           <div className="event-text">
             <span className="eyebrow eyebrow-yellow">{e.eyebrow}</span>
             <h2>{e.title}</h2>

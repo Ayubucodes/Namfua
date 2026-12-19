@@ -74,7 +74,7 @@ export default function DonateModal() {
   const main = tab === "lipa" ? d.lipaNumber : d.accountNumber;
   return (
     <div className="don-overlay" onClick={close} role="dialog" aria-modal="true" aria-label="Donate to Namfua">
-      <div className="don-modal" onClick={(e) => e.stopPropagation()}>
+      <div className={`don-modal ${tab === "lipa" ? "don-modal-wide" : ""}`} onClick={(e) => e.stopPropagation()}>
         <button className="don-close" onClick={close} aria-label="Close">×</button>
 
         <h2>Donate</h2>
@@ -93,10 +93,9 @@ export default function DonateModal() {
           <div className="don-content" key={tab}>
             {tab === "lipa" ? (
               <>
-                <div className="don-qr-box">
-                  <img src={d.qrImage} alt="Lipa QR code for Namfua" />
-                  {d.qrIsSample && <span className="don-sample">Sample QR</span>}
-                </div>
+                <a className="don-poster" href={d.posterImage} target="_blank" rel="noreferrer" title="Open full size">
+                  <img src={d.posterImage} alt={`Lipa kwa simu poster with QR code, number ${d.lipaNumber}, ${d.lipaName}`} />
+                </a>
                 <div className="don-fields">
                   <Field label="Lipa Namba" value={d.lipaNumber} big copied={copied === d.lipaNumber} onCopy={() => copy(d.lipaNumber)} />
                   <Field label="Business name" value={d.lipaName} copied={copied === d.lipaName} onCopy={() => copy(d.lipaName)} />

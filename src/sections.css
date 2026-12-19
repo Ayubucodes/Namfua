@@ -286,10 +286,10 @@ button.btn { font-family: var(--font); cursor: pointer; }
 .don-methods .is-on i { border-color: var(--green); }
 .don-methods .is-on i::after { transform: scale(1); }
 
-.don-content { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 18px; animation: donFade .3s ease; }
-.don-qr-box { position: relative; width: 150px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 10px 28px rgba(6,57,42,.18), 0 0 0 3px var(--gold); }
-.don-qr-box img { display: block; width: 100%; border-radius: 10px; }
-.don-sample { position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -14deg; padding: 5px 12px; border-radius: 8px; background: rgba(247,197,49,.96); color: #06392a; font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.don-modal-wide { width: min(580px, 100%); }
+.don-content { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; padding: 18px; animation: donFade .3s ease; }
+.don-poster { display: block; width: 100%; max-width: 200px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(6,57,42,.18), 0 0 0 1px #d9dfda; }
+.don-poster img { display: block; width: 100%; height: auto; }
 .don-fields { display: grid; gap: 9px; }
 .don-fields-wide { grid-column: 1 / -1; }
 
@@ -318,6 +318,7 @@ button.btn { font-family: var(--font); cursor: pointer; }
   .don-modal { padding: 22px 16px 18px; }
   .don-modal h2 { font-size: 23px; }
   .don-content { grid-template-columns: 1fr; justify-items: center; }
+  .don-poster { max-width: 180px; }
   .don-fields { width: 100%; }
   .don-methods button { padding: 11px; font-size: 13.5px; }
 }

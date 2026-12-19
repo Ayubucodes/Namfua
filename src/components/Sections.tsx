@@ -23,7 +23,7 @@ export function Story() {
     <section className="section" id="story">
       <div className="container story">
         <div className="story-media reveal">
-          <img src="/images/pic1.jpg" alt="Namfua community work" loading="lazy" />
+          <img src="/images/namfua/supplies.jpg" alt="Namfua community work" loading="lazy" />
           <div className="story-badge">
             <strong>Since 2020</strong>
             <span>Registered 2026</span>
@@ -239,7 +239,7 @@ export function Join() {
     <section className="section" id="join">
       <div className="container">
         <div className="join reveal">
-          <div className="join-main" style={{ backgroundImage: "linear-gradient(rgba(5,50,36,.82), rgba(5,50,36,.88)), url(/images/pic2.jpg)" }}>
+          <div className="join-main" style={{ backgroundImage: "linear-gradient(rgba(5,50,36,.82), rgba(5,50,36,.88)), url(/images/namfua/group-3.jpg)" }}>
             <span className="eyebrow eyebrow-yellow">We've been waiting for you</span>
             <h2>Build with us.</h2>
             <p>

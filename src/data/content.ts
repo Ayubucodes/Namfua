@@ -31,9 +31,9 @@ export type Program = {
 
 // SAMPLE programs: rename to your real programs.
 export const programs: Program[] = [
-  { badge: "Now open", title: "Girls' Education Support", text: "From school fees to mentors, a pathway that keeps girls learning from primary school to graduation.", image: "/images/pic1.jpg", href: "#join" },
+  { badge: "Now open", title: "Girls' Education Support", text: "From school fees to mentors, a pathway that keeps girls learning from primary school to graduation.", image: "/images/namfua/group-1.jpg", href: "#join" },
   { badge: "Now open", title: "Community Health Outreach", text: "Mobile clinics, health talks and nutrition support bringing care closer to families.", href: "#join" },
-  { badge: "Coming soon", title: "Women Skills & Savings Circles", text: "Practical training, savings groups and micro-grants that help women build ventures that last.", image: "/images/pic3.jpg", href: "#join" },
+  { badge: "Coming soon", title: "Women Skills & Savings Circles", text: "Practical training, savings groups and micro-grants that help women build ventures that last.", image: "/images/namfua/group-4.jpg", href: "#join" },
 ];
 
 // SAMPLE testimonials: replace with real quotes (and photos) with permission.
@@ -68,8 +68,7 @@ export const footerColumns = [
 
 /**
  * Donation details. Replace the placeholder values below with the real ones.
- * QR code: overwrite /public/images/lipa-qr.png with your real Lipa QR image,
- * then set qrIsSample to false to remove the "Sample" label.
+ * Lipa poster: overwrite /public/images/lipa-poster.jpg to change it.
  */
 export const donation = {
   lipaNumber: "434692265",
@@ -77,8 +76,7 @@ export const donation = {
   bankName: "Bank name",
   accountName: "Namfua Organisation Tanzania",
   accountNumber: "0000000000",
-  qrImage: "/images/lipa-qr.png",
-  qrIsSample: false,
+  posterImage: "/images/lipa-poster.jpg",
 };
 
 export type StoryCategory = "Education" | "Health" | "Women's empowerment" | "Youth";
