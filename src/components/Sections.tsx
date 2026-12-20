@@ -239,7 +239,7 @@ export function Join() {
     <section className="section" id="join">
       <div className="container">
         <div className="join reveal">
-          <div className="join-main" style={{ backgroundImage: "linear-gradient(rgba(5,50,36,.82), rgba(5,50,36,.88)), url(/images/namfua/group-3.jpg)" }}>
+          <div className="join-main" style={{ backgroundImage: "linear-gradient(90deg, rgba(20,100,20,.92) 0%, rgba(34,139,34,.7) 50%, rgba(34,139,34,.25) 100%), url(/images/namfua/group-3.jpg)" }}>
             <span className="eyebrow eyebrow-yellow">We've been waiting for you</span>
             <h2>Build with us.</h2>
             <p>

@@ -48,7 +48,7 @@ function Icon({ name }: { name: CardIcon }) {
 }
 
 const ORB_CHIPS: { label: string; icon: CardIcon; color: string }[] = [
-  { label: "Women", icon: "users", color: "#12a15b" },
+  { label: "Women", icon: "users", color: "#228b22" },
   { label: "Youth", icon: "book", color: "#e0a800" },
   { label: "Children", icon: "heart", color: "#ef5b5b" },
 ];

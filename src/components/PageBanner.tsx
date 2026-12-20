@@ -5,7 +5,7 @@ export default function PageBanner({ eyebrow, title, text, image, crumbs }: {
   eyebrow?: string; title: string; text?: string; image?: string; crumbs: Crumb[];
 }) {
   return (
-    <section className="page-banner" style={image ? { backgroundImage: `linear-gradient(rgba(5,50,36,.86), rgba(5,50,36,.92)), url(${image})` } : undefined}>
+    <section className="page-banner" style={image ? { backgroundImage: `linear-gradient(90deg, rgba(20,100,20,.92) 0%, rgba(34,139,34,.7) 50%, rgba(34,139,34,.25) 100%), url(${image})` } : undefined}>
       <span className="banner-orb banner-orb-1" aria-hidden="true" /><span className="banner-orb banner-orb-2" aria-hidden="true" />
       <div className="container banner-in">
         <nav className="crumbs" aria-label="Breadcrumb">
