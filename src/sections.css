@@ -373,6 +373,8 @@ button.btn { font-family: var(--font); cursor: pointer; }
 
 /* ───────── Beautify: banner ───────── */
 .page-banner { position: relative; overflow: hidden; }
+.page-banner .container { width: calc(100% - 300px); max-width: none; }
+@media (max-width: 700px) { .page-banner .container { width: calc(100% - 40px); } }
 .banner-in { position: relative; z-index: 1; animation: bannerIn .9s cubic-bezier(.22,1,.36,1) both; }
 .banner-orb { position: absolute; border-radius: 50%; pointer-events: none; }
 .banner-orb-1 { width: 420px; height: 420px; right: -120px; top: -140px; background: radial-gradient(circle, rgba(247,197,49,.35), transparent 68%); }

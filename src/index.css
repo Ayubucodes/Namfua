@@ -265,7 +265,7 @@ a {
 /* Big + small words */
 .hero-content {
   position: absolute;
-  left: clamp(28px, 5.4vw, 104px);
+  left: clamp(48px, 7vw, 140px);
   bottom: clamp(40px, 9vh, 80px);
   max-width: min(780px, 56%);
 }
