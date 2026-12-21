@@ -202,9 +202,10 @@ a {
 .hero {
   position: relative;
   margin: 0 10px 10px;
-  height: calc(100vh - 86px);
-  min-height: 560px;
-  max-height: 800px;
+  height: calc(100vh - 56px);
+  height: calc(100svh - 56px);
+  min-height: 600px;
+  max-height: 920px;
   border-radius: 52px;
   overflow: hidden;
   color: #fff;
@@ -265,7 +266,7 @@ a {
 /* Big + small words */
 .hero-content {
   position: absolute;
-  left: clamp(48px, 7vw, 140px);
+  left: clamp(28px, 5.4vw, 104px);
   bottom: clamp(40px, 9vh, 80px);
   max-width: min(780px, 56%);
 }
@@ -525,8 +526,8 @@ h3,
 @media (max-width: 600px) {
   .hero {
     border-radius: 32px;
-    height: min(74svh, 560px);
-    min-height: 440px;
+    height: min(80svh, 620px);
+    min-height: 480px;
   }
   .hero-text {
     margin-top: 16px;

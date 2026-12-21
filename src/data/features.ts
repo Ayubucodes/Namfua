@@ -35,7 +35,7 @@ export const values = [
 // SAMPLE team: replace the roles with real names, photos and bios.
 export const team = [
   { name: "Idris Njelu", role: "Education Programs Lead", image: "/images/member3.jpg" },
-  { name: "Renalda B Namfua", role: "Chair Person", image: "/images/member1.png" },
+  { name: "Renalda B Namfua", role: "Chair Person", image: "/images/chairperson.jpg" },
   { name: "Gilbert Kifunda", role: "Member", image: "/images/member2.jpg" },
 ];
 
