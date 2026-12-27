@@ -9,6 +9,9 @@ const TOPICS = [
   { id: "feedback", label: "Feedback" },
 ] as const;
 
+// Web3Forms access key: emails each message to the address it was created with. Safe to be public.
+const FORM_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+
 export function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <div className={`socials ${className}`}>
@@ -25,8 +28,10 @@ export default function Contact() {
   const initial = new URLSearchParams(window.location.search).get("topic");
   const [topic, setTopic] = useState<string>(TOPICS.some((t) => t.id === initial) ? (initial as string) : "general");
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const label = TOPICS.find((t) => t.id === topic)!.label;
@@ -39,8 +44,40 @@ export default function Contact() {
       "",
       String(f.get("message") || ""),
     ].filter((l, i) => l || i === 5);
-    window.location.href = `mailto:${contactInfo.email}?subject=${encodeURIComponent(`${label} (website)`)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    setDone(true);
+    const subject = `${label} (website)`;
+    const body = lines.join("\n");
+
+    // Without a key, fall back to opening the visitor's email app.
+    if (!FORM_KEY) {
+      window.location.href = `mailto:${contactInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setDone(true);
+      return;
+    }
+
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: FORM_KEY,
+          subject,
+          from_name: "Namfua website",
+          name: f.get("name"),
+          email: f.get("email"), // used as the reply-to address
+          message: body,
+          botcheck: f.get("botcheck") === "on",
+        }),
+      });
+      const data = (await res.json()) as { success?: boolean };
+      if (!data.success) throw new Error("rejected");
+      setDone(true);
+    } catch {
+      setError(`Your message could not be sent. Please try again or write to ${contactInfo.email}.`);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -63,11 +100,11 @@ export default function Contact() {
           <div className="contact-form reveal">
             <div className="filters" role="tablist" aria-label="Reason for contact">
               {TOPICS.map((t) => (
-                <button key={t.id} type="button" role="tab" aria-selected={topic === t.id} className={topic === t.id ? "is-on" : ""} onClick={() => { setTopic(t.id); setDone(false); }}>{t.label}</button>
+                <button key={t.id} type="button" role="tab" aria-selected={topic === t.id} className={topic === t.id ? "is-on" : ""} onClick={() => { setTopic(t.id); setDone(false); setError(""); }}>{t.label}</button>
               ))}
             </div>
             {done ? (
-              <p className="thanks">Thank you! Your email app should now open with your message ready to send. If it did not, write to {contactInfo.email}.</p>
+              <p className="thanks">{FORM_KEY ? "Thank you! Your message has been sent. We will reply to you by email." : `Thank you! Your email app should now open with your message ready to send. If it did not, write to ${contactInfo.email}.`}</p>
             ) : (
               <form onSubmit={onSubmit}>
                 <div className="form-row">
@@ -84,7 +121,9 @@ export default function Contact() {
                   </label>
                 )}
                 <label>Message *<textarea name="message" rows={6} required /></label>
-                <button className="btn btn-green" type="submit"><span>Send message</span></button>
+                <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+                <button className="btn btn-green" type="submit" disabled={busy}><span>{busy ? "Sending…" : "Send message"}</span></button>
+                {error && <p className="sub-error" role="alert">{error}</p>}
               </form>
             )}
           </div>
