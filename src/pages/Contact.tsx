@@ -82,7 +82,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageBanner eyebrow="Contact" title="Get in touch" text="Questions, partnerships, volunteering or feedback: we would love to hear from you." image="/images/namfua/group-3.jpg" crumbs={[{ label: "Contact" }]} />
+      <PageBanner eyebrow="Contact" title="Get in touch" text="Questions, partnerships, volunteering or feedback: we would love to hear from you." image="/images/namfua/children-smiling.jpg" crumbs={[{ label: "Contact" }]} />
       <section className="section">
         <div className="container contact">
           <aside className="contact-info reveal">

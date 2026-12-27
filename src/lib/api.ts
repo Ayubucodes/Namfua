@@ -6,7 +6,7 @@ export type ApiContent = {
   programs: { id: number; title: string; text: string; badge: string; link: string; image: string | null }[];
   testimonials: { id: number; quote: string; who: string; place: string; image: string | null }[];
   partners: { id: number; name: string; url: string; image: string | null }[];
-  news: { id: number; title: string; tag: string; summary: string; image: string | null; published_at: string }[];
+  news: { id: number; title: string; tag: string; summary: string; body?: string; image: string | null; published_at: string }[];
 };
 
 export async function fetchContent(): Promise<ApiContent | null> {

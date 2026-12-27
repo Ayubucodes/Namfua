@@ -3,7 +3,7 @@ import { fetchContent, trackVisit } from "../lib/api";
 import {
   programs as defaultPrograms, testimonials as defaultTestimonials,
   partners as defaultPartners, news as defaultNews,
-  type Program,
+  type Program, newsPosts, slugify,
 } from "../data/content";
 import { slides as defaultSlides, type Slide } from "../data/slides";
 
@@ -18,6 +18,8 @@ type Site = {
   testimonials: Testimonial[];
   partners: Partner[];
   news: NewsItem[];
+  /** News uploaded in the admin portal, with the full article. */
+  adminPosts: typeof newsPosts;
 };
 
 const fallback: Site = {
@@ -27,6 +29,7 @@ const fallback: Site = {
   testimonials: defaultTestimonials,
   partners: defaultPartners,
   news: defaultNews,
+  adminPosts: [],
 };
 
 const Ctx = createContext<Site>(fallback);
@@ -42,7 +45,20 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     trackVisit();
     fetchContent().then((c) => {
       if (!c) return setSite({ ...fallback, loaded: true });
+      // An admin item with the same title as a built-in article keeps that article's link and place.
+      const adminPosts = c.news.map((n) => {
+        const match = newsPosts.find((p) => p.title === n.title);
+        const body = (n.body || n.summary).split(/\r?\n+/).filter(Boolean);
+        return {
+          slug: match?.slug ?? (slugify(n.title) || `news-${n.id}`),
+          category: n.tag as (typeof newsPosts)[number]["category"], title: n.title, excerpt: n.summary, body,
+          image: n.image || match?.image || "/images/namfua/group-2.jpg",
+          place: match?.place ?? "Tanzania", date: n.published_at,
+          readTime: `${Math.max(1, Math.ceil(body.join(" ").split(/\s+/).length / 200))} min read`,
+        };
+      });
       setSite({
+        adminPosts,
         loaded: true,
         slides: c.hero.length
           ? c.hero.map((h, i) => ({
@@ -71,7 +87,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           ? c.partners.filter((p) => p.image).map((p) => ({ name: p.name, logo: p.image as string, url: p.url || undefined }))
           : defaultPartners,
         news: c.news.length
-          ? c.news.map((n) => ({ tag: n.tag, date: n.published_at, title: n.title, text: n.summary, image: n.image || undefined }))
+          ? c.news.map((n, i) => ({ slug: adminPosts[i].slug, tag: n.tag, date: n.published_at, title: n.title, text: n.summary, image: n.image || undefined }))
           : defaultNews,
       });
     });

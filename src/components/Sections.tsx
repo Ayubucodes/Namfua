@@ -23,7 +23,7 @@ export function Story() {
     <section className="section" id="story">
       <div className="container story">
         <div className="story-media reveal">
-          <img src="/images/namfua/supplies.jpg" alt="Namfua community work" loading="lazy" />
+          <img src="/images/namfua/girls-education.jpg" alt="A girl raising her hand in class" loading="lazy" />
           <div className="story-badge">
             <strong>Since 2020</strong>
             <span>Registered 2026</span>

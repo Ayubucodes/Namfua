@@ -31,7 +31,7 @@ export default function Gallery() {
 
   return (
     <>
-      <PageBanner eyebrow="Gallery" title="Moments from our work" text="Photos from outreach days, mentoring visits and community gatherings, year by year." image="/images/namfua/group-4.jpg" crumbs={[{ label: "Gallery" }]} />
+      <PageBanner eyebrow="Gallery" title="Moments from our work" text="Photos from our work and the causes we stand for." image="/images/namfua/girls-education.jpg" crumbs={[{ label: "Gallery" }]} />
       <section className="section">
         <div className="container">
           <div className="filters gallery-tabs" role="tablist" aria-label="Gallery year">

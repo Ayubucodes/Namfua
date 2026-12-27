@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import PageBanner from "../components/PageBanner";
 import Button from "../components/Button";
 import { stories, newsPosts, type StoryItem } from "../data/content";
+import { useSiteContent } from "../hooks/useSiteContent";
 
 export type Kind = "stories" | "news";
 
@@ -9,14 +10,29 @@ const CONFIG = {
   stories: {
     label: "Stories", base: "/stories", eyebrow: "Stories", title: "Stories from our communities",
     text: "Real people, real change. Read how women, young people and families are shaping their own development.",
-    image: "/images/namfua/group-1.jpg", posts: stories as StoryItem[], cta: "Read the story",
+    image: "/images/namfua/community-health.jpg", posts: stories as StoryItem[], cta: "Read the story",
   },
   news: {
     label: "News", base: "/news", eyebrow: "News & updates", title: "Latest news from Namfua",
     text: "Milestones, event recaps and announcements from across the Namfua community.",
-    image: "/images/namfua/group-5.jpg", posts: newsPosts as StoryItem[], cta: "Read the news",
+    image: "/images/namfua/child-meal.jpg", posts: newsPosts as StoryItem[], cta: "Read the news",
   },
 } as const;
+
+/** News shows what was uploaded in the admin first, then the built-in articles that weren't. */
+function usePosts(kind: Kind) {
+  const { adminPosts, loaded } = useSiteContent();
+  const posts: StoryItem[] = useMemo(() => {
+    if (kind !== "news") return CONFIG[kind].posts;
+    const taken = new Set(adminPosts.map((p) => p.slug));
+    const all = [...(adminPosts as StoryItem[]), ...CONFIG.news.posts.filter((p) => !taken.has(p.slug))];
+    // The main (large) story is always the first built-in article, with its picture from the project files.
+    const lead = CONFIG.news.posts[0];
+    const main = all.find((p) => p.slug === lead.slug) ?? lead;
+    return [{ ...main, image: lead.image }, ...all.filter((p) => p.slug !== lead.slug)];
+  }, [kind, adminPosts]);
+  return { posts, loaded };
+}
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -41,12 +57,13 @@ function PostCard({ p, base }: { p: StoryItem; base: string }) {
 
 export function PostList({ kind }: { kind: Kind }) {
   const c = CONFIG[kind];
-  const cats = useMemo(() => ["All", ...Array.from(new Set(c.posts.map((p) => p.category)))], [c]);
+  const { posts } = usePosts(kind);
+  const cats = useMemo(() => ["All", ...Array.from(new Set(posts.map((p) => p.category)))], [posts]);
   const [filter, setFilter] = useState("All");
   const [q, setQ] = useState("");
   useEffect(() => { setFilter("All"); setQ(""); }, [kind]);
 
-  const list = c.posts.filter((p) =>
+  const list = posts.filter((p) =>
     (filter === "All" || p.category === filter) &&
     (!q.trim() || (p.title + p.excerpt + p.place).toLowerCase().includes(q.trim().toLowerCase()))
   );
@@ -99,8 +116,9 @@ export function PostList({ kind }: { kind: Kind }) {
 }
 
 export function PostDetail({ kind, slug }: { kind: Kind; slug: string }) {
+  const { posts, loaded } = usePosts(kind);
   const c = CONFIG[kind];
-  const post = c.posts.find((p) => p.slug === slug);
+  const post = posts.find((p) => p.slug === slug);
   const [copied, setCopied] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -113,6 +131,8 @@ export function PostDetail({ kind, slug }: { kind: Kind; slug: string }) {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+
+  if (!post && !loaded) return <PageBanner title="Loading…" crumbs={[{ label: c.label, href: c.base }]} />;
 
   if (!post) {
     return (
@@ -127,7 +147,7 @@ export function PostDetail({ kind, slug }: { kind: Kind; slug: string }) {
   }
 
   const url = window.location.href;
-  const more = c.posts.filter((p) => p.slug !== slug);
+  const more = posts.filter((p) => p.slug !== slug);
   const copy = async () => {
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* ignore */ }
   };

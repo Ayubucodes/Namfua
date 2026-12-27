@@ -44,6 +44,7 @@ h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em
 .story { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
 .story-media { position: relative; }
 .story-media img { width: 100%; aspect-ratio: 4/3.6; object-fit: cover; border-radius: 28px; display: block; }
+.story-media img[src$="girls-education.jpg"] { object-position: center 30%; }
 .story-badge { position: absolute; right: -14px; bottom: 28px; background: var(--green); color: #fff; border-radius: 22px; padding: 16px 22px; display: flex; flex-direction: column; box-shadow: 0 14px 34px rgba(34,139,34,.3); }
 .story-badge strong { font-family: var(--font-display); font-size: 22px; }
 .story-badge span { font-size: 13px; opacity: .9; }
@@ -70,6 +71,11 @@ h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em
 .card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(34,139,34,.14); }
 .card-img { position: relative; aspect-ratio: 16/10; overflow: hidden; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s; }
+/* portrait photos: keep faces inside the wide card */
+.card-img img[src$="girls-education.jpg"] { object-position: center 45%; }
+.card-img img[src$="banner-team.jpg"] { object-position: center 40%; }
+.card-img img[src$="community-health.jpg"] { object-position: center 60%; }
+.card-img img[src$="women-skills.jpg"] { object-position: center 30%; }
 .card:hover .card-img img { transform: scale(1.06); }
 .badge { position: absolute; top: 16px; left: 16px; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
 .badge-green { background: var(--green); color: #fff; }
@@ -145,7 +151,11 @@ h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em
 .pcard:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(34,139,34,.28); }
 .pcard-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s; }
 .pcard:hover .pcard-img { transform: scale(1.05); }
-.pcard-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(34,139,34,.05) 0%, rgba(34,139,34,.15) 38%, rgba(34,139,34,.9) 100%); }
+/* portrait photo: keep the face and raised hand in frame, above the card text */
+.pcard-img[src$="girls-education.jpg"] { object-position: center 55%; }
+.pcard-img[src$="community-health.jpg"] { object-position: center 65%; }
+.pcard-img[src$="women-skills.jpg"] { object-position: center 30%; }
+.pcard-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(34,139,34,0) 35%, rgba(34,139,34,.5) 62%, rgba(20,90,20,.85) 100%); }
 .pcard-plain { background: linear-gradient(180deg, #e9ece9 0%, #228b22 45%, #228b22 100%); }
 .pcard-plain .pcard-shade { background: linear-gradient(180deg, rgba(34,139,34,0) 30%, rgba(34,139,34,.55) 100%); }
 .pcard.is-open { border-color: var(--green); }
@@ -346,7 +356,7 @@ button.btn { font-family: var(--font); cursor: pointer; }
 
 .feature { display: grid; grid-template-columns: 1.15fr 1fr; background: #fff; border: 1px solid #e3eddc; border-radius: 28px; overflow: hidden; margin-bottom: 26px; transition: box-shadow .35s, transform .35s; }
 .feature:hover { box-shadow: 0 24px 48px rgba(34,139,34,.14); transform: translateY(-4px); }
-.feature-img { overflow: hidden; min-height: 320px; }
+.feature-img { overflow: hidden; height: 420px; }
 .feature-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s; }
 .feature:hover .feature-img img { transform: scale(1.05); }
 .feature-body { padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
@@ -369,10 +379,23 @@ button.btn { font-family: var(--font); cursor: pointer; }
 .mv-card { background: #fff; border-radius: 24px; padding: 30px; box-shadow: 0 8px 30px rgba(60,50,30,.06); }
 .mv-card p { margin: 12px 0 0; font-family: var(--font-display); font-size: 21px; line-height: 1.4; color: #10201a; }
 
-@media (max-width: 980px) { .feature, .mv { grid-template-columns: 1fr; } .feature-img { min-height: 240px; } }
+@media (max-width: 980px) { .feature, .mv { grid-template-columns: 1fr; } .feature-img { height: 260px; } }
 
 /* ───────── Beautify: banner ───────── */
 .page-banner { position: relative; overflow: hidden; }
+/* Banner photo: on wide screens it sits on the right near its real size (stays sharp) and fades into green. */
+.banner-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.banner-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,50,8,.62) 0%, rgba(8,50,8,.32) 55%, rgba(8,50,8,.08) 100%); }
+.banner-photo[data-src$="girls-education.jpg"] { background-position: center 45%; }
+.banner-photo[data-src$="community-health.jpg"] { background-position: center 60%; }
+.banner-photo[data-src$="women-skills.jpg"] { background-position: center 25%; }
+.banner-photo[data-src$="children-smiling.jpg"] { background-position: center 42%; }
+.banner-photo[data-src$="child-meal.jpg"] { background-position: center 35%; }
+.banner-photo[data-src$="children-laughing.jpg"] { background-position: center 30%; }
+@media (min-width: 900px) {
+  .banner-photo { left: auto; width: min(640px, 55%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+  .banner-photo::after { content: none; }
+}
 .banner-in { position: relative; z-index: 1; animation: bannerIn .9s cubic-bezier(.22,1,.36,1) both; }
 .banner-orb { position: absolute; border-radius: 50%; pointer-events: none; }
 .banner-orb-1 { width: 420px; height: 420px; right: -120px; top: -140px; background: radial-gradient(circle, rgba(247,197,49,.35), transparent 68%); }

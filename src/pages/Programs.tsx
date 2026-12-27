@@ -14,7 +14,7 @@ export function ProgramList() {
       <PageBanner
         eyebrow="What we do" title="Programs that change lives"
         text="Namfua designs and runs programs that help women, young people and children grow into changemakers in their communities."
-        image="/images/namfua/supplies.jpg" crumbs={[{ label: "Our Work" }]}
+        image="/images/namfua/women-skills.jpg" crumbs={[{ label: "Our Work" }]}
       />
       <section className="section">
         <div className="container">

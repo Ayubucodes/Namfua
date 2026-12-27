@@ -44,13 +44,11 @@ export type GalleryItem = { src: string; caption: string; year: number };
 // Gallery: add photos to /public/images/namfua and list them here with their year.
 export const gallery: GalleryItem[] = [
   { src: "/images/namfua/group-1.jpg", caption: "Visit to Ahsante Community Tanzania (ACT) Orphanage Center", year: 2026 },
-  { src: "/images/namfua/supplies.jpg", caption: "Supplies donated by Namfua", year: 2026 },
-  { src: "/images/namfua/group-2.jpg", caption: "Namfua volunteers with the children and caregivers", year: 2026 },
-  { src: "/images/namfua/group-3.jpg", caption: "Together on the donation day", year: 2026 },
-  { src: "/images/namfua/group-4.jpg", caption: "Sharing food and essentials", year: 2026 },
-  { src: "/images/namfua/group-5.jpg", caption: "Community visit", year: 2026 },
+  { src: "/images/namfua/girls-education.jpg", caption: "Girls' education", year: 2026 },
   { src: "/images/namfua/banner-team.jpg", caption: "Our mission and vision", year: 2026 },
-  { src: "/images/namfua/act-center.jpg", caption: "Ahsante Community Tanzania (ACT) Orphanage Center", year: 2026 },
+  { src: "/images/namfua/community-health.jpg", caption: "Community health", year: 2026 },
+  { src: "/images/namfua/women-skills.jpg", caption: "Women's skills", year: 2026 },
+  { src: "/images/pic1.jpg", caption: "Children and youth", year: 2026 },
 ];
 export const galleryYears = [...new Set(gallery.map((g) => g.year))];
 
