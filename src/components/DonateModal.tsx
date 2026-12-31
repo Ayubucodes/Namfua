@@ -73,7 +73,7 @@ export default function DonateModal() {
   const d = donation;
   const main = tab === "lipa" ? d.lipaNumber : d.accountNumber;
   return (
-    <div className="don-overlay" onClick={close} role="dialog" aria-modal="true" aria-label="Donate to Namfua">
+    <div className="don-overlay" onClick={close} role="dialog" aria-modal="true" aria-label="Donate to NOT">
       <div className={`don-modal ${tab === "lipa" ? "don-modal-wide" : ""}`} onClick={(e) => e.stopPropagation()}>
         <button className="don-close" onClick={close} aria-label="Close">×</button>
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import PageBanner from "../components/PageBanner";
 import { gallery, galleryYears } from "../data/features";
+import { brand } from "../lib/brand";
 
 const PAGE = 9;
 
@@ -43,7 +44,7 @@ export default function Gallery() {
             {visible.map((g, i) => (
               <button className="gallery-item" key={`${g.src}-${i}`} onClick={() => setOpen(i)} aria-label={`Open photo: ${g.caption}`}>
                 <img src={g.src} alt={g.caption} loading="lazy" />
-                <span>{g.caption}</span>
+                <span>{brand(g.caption)}</span>
               </button>
             ))}
           </div>
@@ -59,7 +60,7 @@ export default function Gallery() {
           <button className="lb-nav lb-prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }}>‹</button>
           <figure onClick={(e) => e.stopPropagation()}>
             <img src={cur.src} alt={cur.caption} />
-            <figcaption>{cur.caption} <small>{open! + 1} / {visible.length}</small></figcaption>
+            <figcaption>{brand(cur.caption)} <small>{open! + 1} / {visible.length}</small></figcaption>
           </figure>
           <button className="lb-nav lb-next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }}>›</button>
         </div>

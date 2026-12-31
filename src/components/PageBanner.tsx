@@ -1,3 +1,4 @@
+import { brand } from "../lib/brand";
 type Crumb = { label: string; href?: string };
 
 /** Inner-page header: dark green banner with title and breadcrumb (like an "About" page banner). */
@@ -14,13 +15,13 @@ export default function PageBanner({ eyebrow, title, text, image, crumbs }: {
           {crumbs.map((c) => (
             <span key={c.label}>
               <i aria-hidden="true">/</i>
-              {c.href ? <a href={c.href}>{c.label}</a> : <b aria-current="page">{c.label}</b>}
+              {c.href ? <a href={c.href}>{brand(c.label)}</a> : <b aria-current="page">{brand(c.label)}</b>}
             </span>
           ))}
         </nav>
-        {eyebrow && <span className="eyebrow eyebrow-yellow">{eyebrow}</span>}
-        <h1>{title}</h1>
-        {text && <p>{text}</p>}
+        {eyebrow && <span className="eyebrow eyebrow-yellow">{brand(eyebrow)}</span>}
+        <h1>{brand(title)}</h1>
+        {text && <p>{brand(text)}</p>}
       </div>
     </section>
   );

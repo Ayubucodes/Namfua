@@ -2,6 +2,7 @@ import PageBanner from "../components/PageBanner";
 import Button from "../components/Button";
 import { useSiteContent } from "../hooks/useSiteContent";
 import { programDetails, slugify } from "../data/content";
+import { brand } from "../lib/brand";
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -25,8 +26,8 @@ export function ProgramList() {
                 <span className="pcard-shade" aria-hidden="true" />
                 <span className={`pbadge ${p.badge === "Now open" ? "pbadge-open" : ""}`}>{p.badge === "Now open" && <i aria-hidden="true" />}{p.badge}</span>
                 <div className="pcard-body">
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
+                  <h3>{brand(p.title)}</h3>
+                  <p>{brand(p.text)}</p>
                   <span className="pcard-link">Learn more <Arrow /></span>
                 </div>
               </a>
@@ -67,19 +68,19 @@ export function ProgramDetailPage({ slug }: { slug: string }) {
           <article className="article">
             {p.image && <img className="article-img" src={p.image} alt="" />}
             <h2 className="prog-h">About this program</h2>
-            {(d?.overview ?? [p.text]).map((t, i) => <p key={i} className={i === 0 ? "lede" : ""}>{t}</p>)}
+            {(d?.overview ?? [p.text]).map((t, i) => <p key={i} className={i === 0 ? "lede" : ""}>{brand(t)}</p>)}
 
             {d && (
               <>
                 <h2 className="prog-h">What it offers</h2>
                 <div className="hl-grid">
                   {d.highlights.map((h, i) => (
-                    <div className="hl" key={h.title}><span>{i + 1}</span><h3>{h.title}</h3><p>{h.text}</p></div>
+                    <div className="hl" key={h.title}><span>{i + 1}</span><h3>{brand(h.title)}</h3><p>{brand(h.text)}</p></div>
                   ))}
                 </div>
                 <h2 className="prog-h">How it works</h2>
                 <ol className="timeline">
-                  {d.steps.map((s) => <li key={s}>{s}</li>)}
+                  {d.steps.map((s) => <li key={s}>{brand(s)}</li>)}
                 </ol>
               </>
             )}
@@ -107,7 +108,7 @@ export function ProgramDetailPage({ slug }: { slug: string }) {
                   {others.map((o) => (
                     <li key={o.title}><a href={`/programs/${slugify(o.title)}`}>
                       {o.image ? <img src={o.image} alt="" loading="lazy" /> : <img src="/images/namfua/group-2.jpg" alt="" />}
-                      <span><strong>{o.title}</strong><small>{o.badge}</small></span>
+                      <span><strong>{brand(o.title)}</strong><small>{o.badge}</small></span>
                     </a></li>
                   ))}
                 </ul>
