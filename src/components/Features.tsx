@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "./Button";
 import { impactStats, upcomingEvent, values, team, bannerMessage } from "../data/features";
-import { brand } from "../lib/brand";
 
 /* ───────── Announcement bar (scrolling marquee, dismissible) ───────── */
 export function AnnouncementBar() {
@@ -13,10 +12,10 @@ export function AnnouncementBar() {
     <div className="announce" role="region" aria-label="Announcement">
       <div className="announce-marquee" aria-hidden="true">
         <div className="announce-track">
-          {items.map((i) => <span key={i}>{brand(bannerMessage)} <i>✦</i></span>)}
+          {items.map((i) => <span key={i}>{bannerMessage} <i>✦</i></span>)}
         </div>
       </div>
-      <span className="sr-only">{brand(bannerMessage)}</span>
+      <span className="sr-only">{bannerMessage}</span>
       <a className="announce-cta" href="/contact?topic=partner">Get involved</a>
       <button className="announce-x" onClick={close} aria-label="Dismiss announcement">×</button>
     </div>
@@ -57,8 +56,8 @@ export function ImpactStats({ title = "Our impact in numbers" }: { title?: strin
         {impactStats.map((s, i) => (
           <div className="impact-item reveal" key={s.label} style={{ transitionDelay: `${i * 80}ms` }}>
             <strong><Counter to={s.value} suffix={s.suffix} /></strong>
-            <span>{brand(s.label)}</span>
-            <small>{brand(s.note)}</small>
+            <span>{s.label}</span>
+            <small>{s.note}</small>
           </div>
         ))}
       </div>
@@ -89,9 +88,9 @@ export function UpcomingEvent() {
         <div className="event-card reveal" style={{ backgroundImage: "linear-gradient(90deg, rgba(8,50,8,.62) 0%, rgba(8,50,8,.32) 55%, rgba(8,50,8,.08) 100%), url(/images/namfua/group-5.jpg)" }}>
           <div className="event-text">
             <span className="eyebrow eyebrow-yellow">{e.eyebrow}</span>
-            <h2>{brand(e.title)}</h2>
-            <p>{brand(e.text)}</p>
-            <p className="event-when"><b>{when}</b> · {brand(e.place)}</p>
+            <h2>{e.title}</h2>
+            <p>{e.text}</p>
+            <p className="event-when"><b>{when}</b> · {e.place}</p>
             <div className="event-actions">
               <Button variant="yellow" href="/contact?topic=partner">Sponsor the day</Button>
               <Button variant="link" href="/contact?topic=volunteer">Volunteer</Button>
@@ -104,7 +103,7 @@ export function UpcomingEvent() {
           </div>
         </div>
         <div className="tagstrip reveal" aria-label="What to expect">
-          {e.tags.map((t) => <span key={t}>{brand(t)}</span>)}
+          {e.tags.map((t) => <span key={t}>{t}</span>)}
         </div>
       </div>
     </section>
@@ -125,8 +124,8 @@ export function Values() {
           {values.map((v, i) => (
             <article className="value reveal" key={v.title} style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
               <span className="tag">{v.tag}</span>
-              <h3>{brand(v.title)}</h3>
-              <p>{brand(v.text)}</p>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
             </article>
           ))}
         </div>
@@ -142,7 +141,7 @@ export function Team() {
         <div className="sec-head reveal">
           <span className="eyebrow">The people</span>
           <h2>Meet the team</h2>
-          <p>The women and men who keep <em>NOT</em> moving every day.</p>
+          <p>The women and men who keep Namfua moving every day.</p>
         </div>
         <div className="team-grid">
           {team.map((m, i) => (

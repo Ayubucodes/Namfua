@@ -54,7 +54,7 @@ function Page() {
   useEffect(() => {
     const titles: Record<string, string> = { "/about": "About", "/stories": "Stories", "/news": "News", "/programs": "Our Work", "/gallery": "Gallery", "/contact": "Contact" };
     const t = titles[path] ?? (path.startsWith("/stories/") ? "Story" : path.startsWith("/news/") ? "News" : path.startsWith("/programs/") ? "Program" : "");
-    document.title = t ? `${t} | NOT` : "NOT | Empowering women, youth and children";
+    document.title = t ? `${t} | Namfua` : "Namfua | Empowering women, youth and children";
   }, [path]);
 
   return (

@@ -7,14 +7,13 @@ import { SocialLinks } from "../pages/Contact";
 import {
   MOTTO, focusAreas, howWeWork, footerColumns, slugify,
 } from "../data/content";
-import { brand } from "../lib/brand";
 
 function Heading({ eyebrow, title, text, light = false }: { eyebrow: string; title: string; text?: string; light?: boolean }) {
   return (
     <div className={`sec-head reveal ${light ? "is-light" : ""}`}>
       <span className="eyebrow">{eyebrow}</span>
-      <h2>{brand(title)}</h2>
-      {text && <p>{brand(text)}</p>}
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
     </div>
   );
 }
@@ -32,14 +31,14 @@ export function Story() {
         </div>
         <div className="story-body reveal">
           <span className="eyebrow">Discover our story</span>
-          <h2>Welcome to <em>NOT</em></h2>
+          <h2>Welcome to Namfua</h2>
           <p>
-            <em>NOT</em> began in 2020 as a small community effort to stand beside women, youth and
+            Namfua began in 2020 as a small community effort to stand beside women, youth and
             children who were too often left out of development. Over the years we kept showing up:
             paying school fees, running health outreach and training women to earn for their families.
           </p>
           <p>
-            In 2026 <em>NOT</em> became a registered NGO in Tanzania, so we can partner openly, report
+            In 2026 Namfua became a registered NGO in Tanzania, so we can partner openly, report
             transparently and reach many more communities.
           </p>
           <p className="motto">&ldquo;{MOTTO}.&rdquo;</p>
@@ -63,8 +62,8 @@ export function Focus() {
           {focusAreas.map((f, i) => (
             <article className="focus-card reveal" key={f.n} style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
               <span className="focus-n">{f.n}</span>
-              <h3>{brand(f.title)}</h3>
-              <p>{brand(f.text)}</p>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
             </article>
           ))}
         </div>
@@ -73,8 +72,8 @@ export function Focus() {
             <li className="reveal" key={s.title}>
               <span>{i + 1}</span>
               <div>
-                <strong>{brand(s.title)}</strong>
-                <p>{brand(s.text)}</p>
+                <strong>{s.title}</strong>
+                <p>{s.text}</p>
               </div>
             </li>
           ))}
@@ -109,8 +108,8 @@ export function Programs() {
                 {p.badge}
               </span>
               <div className="pcard-body">
-                <h3>{brand(p.title)}</h3>
-                <p>{brand(p.text)}</p>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
                 <span className="pcard-link">
                   Learn more
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
@@ -148,10 +147,10 @@ export function Community() {
           {testimonials.map((t, i) => (
             <figure className="quote reveal" key={t.quote} style={{ transitionDelay: `${i * 80}ms` }}>
               <span className="quote-mark" aria-hidden="true">&ldquo;</span>
-              <blockquote>{brand(t.quote)}</blockquote>
+              <blockquote>{t.quote}</blockquote>
               <figcaption>
                 {t.image ? <img src={t.image} alt="" loading="lazy" /> : <span className="avatar-letter">{t.who[0]}</span>}
-                <span><strong>{brand(t.who)}</strong><small>{brand(t.where)}</small></span>
+                <span><strong>{t.who}</strong><small>{t.where}</small></span>
               </figcaption>
             </figure>
           ))}
@@ -209,8 +208,8 @@ export function News() {
               </div>
               <div className="card-body">
                 <div className="meta"><span className="tag">{n.tag}</span><time>{n.date}</time></div>
-                <h3>{brand(n.title)}</h3>
-                <p>{brand(n.text)}</p>
+                <h3>{n.title}</h3>
+                <p>{n.text}</p>
                 <span className="card-link">Read more <i aria-hidden="true">→</i></span>
               </div>
             </a>
@@ -245,7 +244,7 @@ export function Join() {
             <h2>Build with us.</h2>
             <p>
               Whether you are a donor, a company, a school, a mentor or a neighbour who cares, there
-              is a place for you in <em>NOT</em>. Development is our voice, and yours makes it louder.
+              is a place for you in Namfua. Development is our voice, and yours makes it louder.
             </p>
             <div className="join-actions">
               <Button variant="yellow" href="#donate">Donate now</Button>
@@ -254,7 +253,7 @@ export function Join() {
             </div>
           </div>
           <div className="join-news">
-            <h3>Join the <em>NOT</em> community</h3>
+            <h3>Join the Namfua community</h3>
             <p>Field notes from our programs, first looks at new projects and honest impact updates. No noise.</p>
             <ul>
               <li>Stories from the communities we serve</li>
@@ -293,14 +292,14 @@ export function Footer() {
             <h4>{c.title}</h4>
             <ul>
               {c.links.map(([label, href]) => (
-                <li key={label}><a href={href}>{brand(label)}</a></li>
+                <li key={label}><a href={href}>{label}</a></li>
               ))}
             </ul>
           </div>
         ))}
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 <em>NOT</em></span>
+        <span>© 2026 Namfua Organisation Tanzania</span>
         <span className="footer-legal">
           <a href="/contact">Contact</a>
           <a href="#top">Privacy Policy</a>

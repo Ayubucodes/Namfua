@@ -3,7 +3,6 @@ import PageBanner from "../components/PageBanner";
 import Button from "../components/Button";
 import { stories, newsPosts, type StoryItem } from "../data/content";
 import { useSiteContent } from "../hooks/useSiteContent";
-import { brand } from "../lib/brand";
 
 export type Kind = "stories" | "news";
 
@@ -48,8 +47,8 @@ function PostCard({ p, base }: { p: StoryItem; base: string }) {
       </div>
       <div className="card-body">
         <div className="meta"><span className="meta-place">{p.place}</span><time>{p.date}</time></div>
-        <h3>{brand(p.title)}</h3>
-        <p>{brand(p.excerpt)}</p>
+        <h3>{p.title}</h3>
+        <p>{p.excerpt}</p>
         <span className="card-link">{p.readTime} <i aria-hidden="true">→</i></span>
       </div>
     </a>
@@ -98,8 +97,8 @@ export function PostList({ kind }: { kind: Kind }) {
               </div>
               <div className="feature-body">
                 <div className="meta meta-left"><span className="tag">{featured.category}</span><time>{featured.date}</time><span className="meta-place">· {featured.place}</span></div>
-                <h2>{brand(featured.title)}</h2>
-                <p>{brand(featured.excerpt)}</p>
+                <h2>{featured.title}</h2>
+                <p>{featured.excerpt}</p>
                 <span className="feature-cta">{c.cta}<Arrow /></span>
               </div>
             </a>
@@ -169,9 +168,9 @@ export function PostDetail({ kind, slug }: { kind: Kind; slug: string }) {
               <span><b>Read</b>{post.readTime}</span>
             </div>
             <img className="article-img" src={post.image} alt="" />
-            <p className="lede">{brand(post.excerpt)}</p>
+            <p className="lede">{post.excerpt}</p>
             {post.body.map((p, i) =>
-              p.startsWith("> ") ? <blockquote key={i}>&ldquo;{brand(p.slice(2))}&rdquo;</blockquote> : <p key={i}>{brand(p)}</p>
+              p.startsWith("> ") ? <blockquote key={i}>&ldquo;{p.slice(2)}&rdquo;</blockquote> : <p key={i}>{p}</p>
             )}
             <div className="share">
               <span>Share</span>
@@ -197,7 +196,7 @@ export function PostDetail({ kind, slug }: { kind: Kind; slug: string }) {
                   <li key={m.slug}>
                     <a href={`${c.base}/${m.slug}`}>
                       <img src={m.image} alt="" loading="lazy" />
-                      <span><strong>{brand(m.title)}</strong><small>{m.category} · {m.date}</small></span>
+                      <span><strong>{m.title}</strong><small>{m.category} · {m.date}</small></span>
                     </a>
                   </li>
                 ))}

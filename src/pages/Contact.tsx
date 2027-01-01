@@ -16,7 +16,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <div className={`socials ${className}`}>
       {socials.map((s) => (
-        <a key={s.name} href={s.href} target="_blank" rel="noreferrer" aria-label={`NOT on ${s.name}`}>
+        <a key={s.name} href={s.href} target="_blank" rel="noreferrer" aria-label={`Namfua on ${s.name}`}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>
         </a>
       ))}
@@ -86,7 +86,7 @@ export default function Contact() {
       <section className="section">
         <div className="container contact">
           <aside className="contact-info reveal">
-            <h2>Talk to <em>NOT</em></h2>
+            <h2>Talk to Namfua</h2>
             <ul>
               <li><b>Phone / WhatsApp</b><a href={contactInfo.phoneHref}>{contactInfo.phone}</a></li>
               <li><b>Email</b><a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a></li>

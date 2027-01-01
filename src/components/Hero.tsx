@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { type CardIcon } from "../data/slides";
 import { useSiteContent } from "../hooks/useSiteContent";
 import Button from "./Button";
-import { brand } from "../lib/brand";
 
 const SLIDE_MS = 7000;
 
@@ -104,7 +103,7 @@ export default function Hero() {
             <path id="orbPath" d="M150,150 m-122,0 a122,122 0 1,1 244,0 a122,122 0 1,1 -244,0" />
           </defs>
           <text>
-            <textPath href="#orbPath">DEVELOPMENT IS OUR VOICE ✦ <tspan fontStyle="italic">NOT</tspan> ✦ WOMEN ✦ YOUTH ✦ CHILDREN ✦</textPath>
+            <textPath href="#orbPath">DEVELOPMENT IS OUR VOICE ✦ NAMFUA ✦ WOMEN ✦ YOUTH ✦ CHILDREN ✦</textPath>
           </text>
         </svg>
         <div className="orb-core">
@@ -129,13 +128,13 @@ export default function Hero() {
       <div className="hero-content" key={`text-${slide.id}`}>
         <h1 className="hero-title">
           <span className="hero-line hero-line-1">
-            <span>{brand(slide.line1)}</span>
+            <span>{slide.line1}</span>
           </span>
           <span className="hero-line hero-line-2">
-            <span>{brand(slide.line2)}</span>
+            <span>{slide.line2}</span>
           </span>
         </h1>
-        <p className="hero-text">{brand(slide.text)}</p>
+        <p className="hero-text">{slide.text}</p>
         <div className="hero-cta">
           <Button variant="glass" href="#join">Join our mission</Button>
           <Button variant="link" href="#programs">See our programs</Button>
